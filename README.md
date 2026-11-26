@@ -37,7 +37,7 @@ This card is not in the default list, so it is added once as a custom repository
 
 ### 2. Manual installation
 
-1. Download `prusa-xl-card.js` from the latest [release](https://github.com/matthiasnattke/prusa-xl-card/releases/latest).
+1. Download [`prusa-xl-card.js`](https://github.com/matthiasnattke/prusa-xl-card/raw/main/prusa-xl-card.js).
 2. Copy it to `<config>/www/`.
 3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/prusa-xl-card.js` as *JavaScript module*.
 4. Reload the browser.
