@@ -174,6 +174,15 @@ data:
 
 Die Karte zeigt deinen Prusa XL als Zeichnung: Werkzeugwechsler mit bis zu fünf Köpfen, das Filament je Kopf in seiner Farbe, das wachsende Druckteil, Fortschritt, Fertigzeit und die Tasten Pause, Fortsetzen und Abbrechen. Mit Spoolman tippst du einen Kopf an, um eine andere Spule einzulegen, den Verbrauch abzuziehen oder den Preis der Spule einzutragen. Die Karte schätzt dann die Kosten des Drucks. Das Druckbuch (optional, siehe oben) zählt fertige und abgebrochene Drucke und zeigt die letzten fünf Aufträge mit Vorschaubild. Deutsche PrusaLink-Entitätsnamen (`_fortschritt`, `_dateiname`, …) werden automatisch erkannt, die Oberfläche folgt der Spracheinstellung in Home Assistant.
 
+## Accessibility and languages
+
+- Everything that can be tapped also works with the keyboard (Tab, Enter, Space) and shows a visible focus.
+- Drawings and fields have names for screen readers.
+- Animations stop when the system asks for reduced motion.
+- Text contrast is checked in the light and dark default theme (WCAG AA).
+- Numbers and times follow your Home Assistant profile; set `currency` for prices.
+- Texts are available in English and German; other languages fall back to English. Translations are welcome as a pull request.
+
 ## ☕ Support this project
 
 I build these cards in my free time. If one of them makes your dashboard nicer, you are welcome to buy me a coffee – completely voluntary, and thank you!

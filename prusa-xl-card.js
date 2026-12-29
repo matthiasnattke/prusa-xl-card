@@ -33,8 +33,43 @@ const PXC_FORM = {
 };
 const PXC_ENT = { progress: 'sensor', file: 'sensor', done: 'sensor', start: 'sensor', speed: 'sensor', material: 'sensor', pause: 'button', resume: 'button', cancel: 'button', camera: 'camera', n_ok: 'counter', n_bad: 'counter', mins: 'input_number', log: 'input_text' };
 const pxcIs = (h, id) => { const s = h && h.states && h.states[id], e = h && h.entities && h.entities[id], o = (s && s.attributes && s.attributes.options) || []; return !!s && /^sensor\.[a-z0-9_]+$/.test(id) && Array.isArray(o) && o.includes('printing') && (!e || !e.platform || e.platform === 'prusalink'); };
+// Numbers and times follow the user's Home Assistant profile (number format, 12/24 hours).
+let PXC_F = { n: 'en', t: {} }, PXC_L = null;
+const PXC_SYNC = (h) => {
+  const l = (h && h.locale) || null; if (!l || l === PXC_L) return; PXC_L = l;
+  const num = { comma_decimal: 'en-US', decimal_comma: 'de', space_comma: 'fr', quote_decimal: 'de-CH', system: undefined }, f = l.number_format in num ? num[l.number_format] : l.language || 'en';
+  let n = f; try { new Intl.NumberFormat(f); } catch (e) { n = 'en'; }
+  PXC_F = { n, t: l.time_format === '12' ? { hour: 'numeric', hour12: true } : l.time_format === '24' ? { hourCycle: 'h23' } : {} };
+};
+// Accessibility: keyboard operation, names for screen readers, visible focus, no motion when the system asks for it.
+const PXC_A11Y = (card, o) => {
+  const root = card.shadowRoot; if (!root || root._a11y) return; root._a11y = true;
+  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
+  const all = (q) => (q ? [...root.querySelectorAll(q)] : []), set = (e, k, v) => { if (v && !e.hasAttribute(k)) e.setAttribute(k, v); }, txt = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
+  const foc = () => all('button,a[href],input,select,[tabindex="0"]');
+  // Name of a field or group: the label in front of it; for a switch the chosen side.
+  const before = (e) => { for (let n = e; n && n !== root; n = n.parentNode) for (let p = n.previousElementSibling; p; p = p.previousElementSibling) if (p.matches(o.label)) return txt(p.querySelector('.on') || p); return ''; };
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let last = null;
+  const run = () => {
+    all(o.keys).forEach((e) => { if (!e.matches('button,a')) { set(e, 'tabindex', '0'); set(e, 'role', 'button'); } });
+    all(o.toggles).forEach((e) => set(e, 'aria-pressed', String(e.classList.contains('on'))));
+    all(o.hide).forEach((e) => set(e, 'aria-hidden', 'true'));
+    all(o.alert).forEach((e) => set(e, 'role', 'alert'));
+    if (o.label) { all('input:not([type=checkbox]),select').forEach((e) => set(e, 'aria-label', before(e))); all(o.groups).forEach((e) => { set(e, 'role', 'group'); set(e, 'aria-label', before(e)); }); }
+    all('svg').forEach((e) => { const n = o.svg ? o.svg(e, txt, card) : ''; if (n) { set(e, 'role', 'img'); set(e, 'aria-label', n); } else if (!e.hasAttribute('role')) set(e, 'aria-hidden', 'true'); });
+    if (o.more) o.more(root, set, card);
+    if (calm) all('animate,animateTransform,animateMotion').forEach((e) => e.remove());
+    // The card is redrawn on updates: give the focus back to the same control.
+    if (last && !last.el.isConnected && !root.activeElement) { const n = foc()[last.i]; if (n && n.tagName === last.el.tagName) setTimeout(() => { if (n.isConnected && !root.activeElement) n.focus({ preventScroll: true }); }); else last = null; }
+  };
+  root.addEventListener('focusin', (e) => { last = { el: e.target, i: foc().indexOf(e.target) }; });
+  root.addEventListener('focusout', (e) => { const el = e.target; setTimeout(() => { if (last && last.el === el && el.isConnected) last = null; }); });
+  root.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && o.keys && t.matches(o.keys) && !t.matches('button,a')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })); } });
+  new MutationObserver(run).observe(root, { childList: true }); run();
+};
 class PrusaXlCard extends HTMLElement {
-  setConfig(c) { if (!c || !c.prefix) throw new Error(PXC_I18N.en.prefix); this._c = c; this._sig = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); }
+  setConfig(c) { if (!c || !c.prefix) throw new Error(PXC_I18N.en.prefix); this._c = c; this._sig = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); PXC_A11Y(this, { keys: '.sp[data-t]', toggles: '.pm, .pki', label: '.pws, .pwl, .pkh', groups: '.pws, .pkl', alert: '.pke' }); }
   static getStubConfig(h) { const s = Object.keys((h && h.states) || {}).find((i) => /^sensor\.[a-z0-9_]+$/.test(i) && h.states[i].attributes && Array.isArray(h.states[i].attributes.options) && h.states[i].attributes.options.includes('printing')); return { prefix: s ? s.slice(7) : 'prusa_xl' }; }
   static getConfigForm() {
     const T = PXC_UI(PXC_FORM);
@@ -58,7 +93,7 @@ class PrusaXlCard extends HTMLElement {
   }
   _t() { return PXC_I18N[PXC_LANG(this._hass)]; }
   _n() { const n = Number(this._c.tools); return n >= 1 && n <= 5 ? Math.round(n) : 5; }
-  _money(v) { try { return v.toLocaleString(this._t().loc, { style: 'currency', currency: this._c.currency || 'EUR' }); } catch (x) { return (Math.round(v * 100) / 100) + ' ' + (this._c.currency || 'EUR'); } }
+  _money(v) { try { return v.toLocaleString(PXC_F.n, { style: 'currency', currency: this._c.currency || 'EUR' }); } catch (x) { return (Math.round(v * 100) / 100) + ' ' + (this._c.currency || 'EUR'); } }
   _fmtIn(v) { return this._t().loc === 'de-DE' ? String(v).replace('.', ',') : String(v); }
   getCardSize() { return 6; }
   getGridOptions() { return { columns: 12, rows: 'auto', min_columns: 6 }; }
@@ -120,7 +155,7 @@ class PrusaXlCard extends HTMLElement {
     this._render(ids);
   }
 
-  set hass(h) {
+  set hass(h) { PXC_SYNC(h);
     this._hass = h;
     const ids = this._ids(), sig = Object.values(ids).map((i) => (h.states[i] ? h.states[i].state : '-')).join('|') + '#' + (h.states[ids.camera] ? h.states[ids.camera].attributes.entity_picture : '') + '#' + this._spools().map((x) => (x ? x.rem + x.col + x.name : '')).join('|') + '#' + this._all().map((x) => x.id + x.rem + x.loc + x.tool).join('|');
     const ae = this.shadowRoot && this.shadowRoot.activeElement;
@@ -167,7 +202,7 @@ ${off ? '<text x="150" y="154" text-anchor="middle" font-size="12" font-family="
 </svg>`;
     const file = ok(S('file')) ? S('file').state : '', mat = ok(S('material')) ? S('material').state : '', sp = ok(S('speed')) ? S('speed').state : '';
     const dn = ok(S('done')) && !isNaN(new Date(S('done').state)) ? new Date(S('done').state) : null, now = new Date();
-    const eta = dn && (printing || paused) ? T.eta(dn.toDateString() === now.toDateString() ? '' : dn.toLocaleDateString(L, { weekday: 'short' }), dn.toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit' }), dn > now ? `${Math.floor((dn - now) / 36e5) ? Math.floor((dn - now) / 36e5) + ' h ' : ''}${Math.round(((dn - now) % 36e5) / 6e4)} min` : '') : '';
+    const eta = dn && (printing || paused) ? T.eta(dn.toDateString() === now.toDateString() ? '' : dn.toLocaleDateString(L, { weekday: 'short' }), dn.toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit', ...PXC_F.t }), dn > now ? `${Math.floor((dn - now) / 36e5) ? Math.floor((dn - now) / 36e5) + ' h ' : ''}${Math.round(((dn - now) % 36e5) / 6e4)} min` : '') : '';
     const btn = (k, label, cls) => (S(k) && S(k).state !== 'unavailable' ? `<button class="bt ${cls || ''}" data-k="${k}">${label}</button>` : '');
     const acts = printing ? btn('pause', T.pause) + btn('cancel', T.cancel, 'dg') : paused ? btn('resume', T.resume, 'pr') + btn('cancel', T.cancel, 'dg') : '';
     const D = (m) => (m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : '') : m + ' min').trim(), num = (k) => (ok(S(k)) && !isNaN(Number(S(k).state)) ? Number(S(k).state) : 0);
@@ -176,11 +211,11 @@ ${off ? '<text x="150" y="154" text-anchor="middle" font-size="12" font-family="
     const longest = log.filter((e) => e.ok).sort((a, b) => b.d - a.d)[0];
     const st0 = ok(S('start')) && !isNaN(new Date(S('start').state)) && (printing || paused) ? new Date(S('start').state) : null;
     const tp = c.thumbnails === false ? '' : c.thumbnails || '/local/druckbuch';
-    const stats = S('n_ok') && c.show_log !== false ? `<div class="st"><div class="sh">${T.log}</div>${st0 ? `<div class="su">${esc(T.running(st0.toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit' }), D(Math.max(0, Math.round((now - st0) / 6e4)))))}</div>` : ''}${nOk + nBad ? `<div class="kp"><div><b>${nOk}</b><span>${T.ok}</span></div><div><b>${nBad}</b><span>${T.bad}</span></div><div><b>${D(mins)}</b><span>${T.time}</span></div><div><b>${nOk ? D(Math.round(mins / nOk)) : '–'}</b><span>${T.avg}</span></div></div>${log.map((e) => `<div class="lg">${tp ? (e.k ? `<img class="lt" src="${esc(tp)}/${e.k}.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="lt"></span>') : ''}<span class="${e.ok ? 'y' : 'n'}">${e.ok ? '✓' : '✕'}</span><span class="ln">${esc(e.n)}</span><i>${e.t.toLocaleDateString(L, { day: 'numeric', month: 'short' })} · ${D(e.d)}</i></div>`).join('')}${longest && log.length > 1 ? `<div class="su">${esc(T.longest(log.length, longest.n, D(longest.d)))}</div>` : ''}` : `<div class="su">${T.empty}</div>`}</div>` : '';
+    const stats = S('n_ok') && c.show_log !== false ? `<div class="st"><div class="sh">${T.log}</div>${st0 ? `<div class="su">${esc(T.running(st0.toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit', ...PXC_F.t }), D(Math.max(0, Math.round((now - st0) / 6e4)))))}</div>` : ''}${nOk + nBad ? `<div class="kp"><div><b>${nOk}</b><span>${T.ok}</span></div><div><b>${nBad}</b><span>${T.bad}</span></div><div><b>${D(mins)}</b><span>${T.time}</span></div><div><b>${nOk ? D(Math.round(mins / nOk)) : '–'}</b><span>${T.avg}</span></div></div>${log.map((e) => `<div class="lg">${tp ? (e.k ? `<img class="lt" src="${esc(tp)}/${e.k}.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="lt"></span>') : ''}<span class="${e.ok ? 'y' : 'n'}" role="img" aria-label="${e.ok ? T.ok : T.bad}">${e.ok ? '✓' : '✕'}</span><span class="ln">${esc(e.n)}</span><i>${e.t.toLocaleDateString(L, { day: 'numeric', month: 'short' })} · ${D(e.d)}</i></div>`).join('')}${longest && log.length > 1 ? `<div class="su">${esc(T.longest(log.length, longest.n, D(longest.d)))}</div>` : ''}` : `<div class="su">${T.empty}</div>`}</div>` : '';
     const CSS = `<style>
 ha-card{display:block;padding:14px;overflow:hidden}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}.tt{font-size:20px}
-.pl{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap}.pl.off,.pl.idle{background:rgba(127,127,127,.16);color:var(--secondary-text-color,#666)}.pl.run{background:rgba(250,104,49,.18);color:#c2410c}.pl.warn{background:rgba(255,179,0,.2);color:#9a6700}.pl.ok{background:rgba(67,185,107,.16);color:#1e8a4c}.pl.bad{background:rgba(229,57,53,.15);color:#c62828}
+.pl{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap}.pl.off,.pl.idle{background:rgba(127,127,127,.16);color:var(--secondary-text-color,#666)}.pl.run{background:rgba(250,104,49,.18);color:#c2410c;color:color-mix(in srgb,#c2410c 50%,var(--primary-text-color,#212121))}.pl.warn{background:rgba(255,179,0,.2);color:#9a6700;color:color-mix(in srgb,#9a6700 50%,var(--primary-text-color,#212121))}.pl.ok{background:rgba(67,185,107,.16);color:#1e8a4c;color:color-mix(in srgb,#1e8a4c 50%,var(--primary-text-color,#212121))}.pl.bad{background:rgba(229,57,53,.15);color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121))}
 .pic{width:100%;display:block;margin-top:6px;cursor:pointer}.pic.off{opacity:.8}
 .mv{animation:mv 3.2s ease-in-out infinite}@keyframes mv{0%,100%{transform:translateX(-40px)}50%{transform:translateX(40px)}}
 .pb{height:8px;border-radius:4px;background:rgba(127,127,127,.2);overflow:hidden;margin-top:8px}.pf{height:100%;background:#fa6831;border-radius:4px}
@@ -188,23 +223,23 @@ ha-card{display:block;padding:14px;overflow:hidden}
 .cps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cp{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(127,127,127,.14)}
 .ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 button{font:inherit;border:none;cursor:pointer;border-radius:99px;padding:7px 14px;font-size:13px;background:rgba(127,127,127,.16);color:var(--primary-text-color,#222)}
-.bt.pr{background:#fa6831;color:#fff}.bt.dg{color:#c62828}
-.st{margin-top:12px;border-top:1px solid rgba(127,127,127,.2);padding-top:10px}.sh{font-size:13px;font-weight:600;margin-bottom:4px}.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.kp div{background:rgba(127,127,127,.1);border-radius:10px;padding:6px 4px;text-align:center}.kp b{display:block;font-size:14px}.kp span{font-size:11px;color:var(--secondary-text-color,#666)}.lg{display:flex;gap:6px;align-items:center;font-size:12.5px;padding:3px 0}.ln{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lg i{font-style:normal;color:var(--secondary-text-color,#666);white-space:nowrap}.lt{width:${c.view === 'log' ? 48 : 36}px;height:${c.view === 'log' ? 48 : 36}px;border-radius:8px;object-fit:contain;background:rgba(127,127,127,.12);flex:none}.lg{gap:8px}.y{color:#1e8a4c;font-weight:700}.n{color:#c62828;font-weight:700}
+.bt.pr{background:#fa6831;background:color-mix(in srgb,#fa6831 70%,#000);color:#fff}.bt.dg{color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121))}
+.st{margin-top:12px;border-top:1px solid rgba(127,127,127,.2);padding-top:10px}.sh{font-size:13px;font-weight:600;margin-bottom:4px}.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.kp div{background:rgba(127,127,127,.1);border-radius:10px;padding:6px 4px;text-align:center}.kp b{display:block;font-size:14px}.kp span{font-size:11px;color:var(--secondary-text-color,#666)}.lg{display:flex;gap:6px;align-items:center;font-size:12.5px;padding:3px 0}.ln{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lg i{font-style:normal;color:var(--secondary-text-color,#666);white-space:nowrap}.lt{width:${c.view === 'log' ? 48 : 36}px;height:${c.view === 'log' ? 48 : 36}px;border-radius:8px;object-fit:contain;background:rgba(127,127,127,.12);flex:none}.lg{gap:8px}.y{color:#1e8a4c;color:color-mix(in srgb,#1e8a4c 50%,var(--primary-text-color,#212121));font-weight:700}.n{color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121));font-weight:700}
 .no{font-size:13px;color:var(--secondary-text-color,#666);margin-top:6px}
-.sps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.sp{display:flex;align-items:center;gap:6px;font-size:12.5px;background:rgba(127,127,127,.1);border-radius:10px;padding:5px 8px;min-width:0;cursor:pointer}.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.28);flex:none}.sn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sp i{font-style:normal;color:var(--secondary-text-color,#666);font-variant-numeric:tabular-nums}.sp.lo i{color:#c62828;font-weight:700}
+.sps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.sp{display:flex;align-items:center;gap:6px;font-size:12.5px;background:rgba(127,127,127,.1);border-radius:10px;padding:5px 8px;min-width:0;cursor:pointer}.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.28);flex:none}.sn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sp i{font-style:normal;color:var(--secondary-text-color,#666);font-variant-numeric:tabular-nums}.sp.lo i{color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121));font-weight:700}
 .sp.se{outline:2px solid #fa6831}
 .pk{margin-top:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:10px;background:rgba(127,127,127,.08)}
-.pkh{font-size:13px;font-weight:600;margin-bottom:6px}.pkm{font-size:13px;padding:8px 2px}.pke{font-size:13px;color:#c62828;margin-bottom:6px}
+.pkh{font-size:13px;font-weight:600;margin-bottom:6px}.pkm{font-size:13px;padding:8px 2px}.pke{font-size:13px;color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121));margin-bottom:6px}
 .pkl{display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
 .pki{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border-radius:10px;padding:8px 10px;min-height:40px}.pki.on{outline:2px solid #fa6831}
 .pki small{color:var(--secondary-text-color,#666);font-size:11px}.pki i{font-style:normal;font-size:12px;color:var(--secondary-text-color,#666);white-space:nowrap}
-.pw{margin-bottom:10px}.pws{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pm.on{background:#fa6831;color:#fff;font-weight:700}.pwr{display:flex;align-items:center;gap:8px}.pin{font:inherit;width:110px;min-height:36px;box-sizing:border-box;border-radius:8px;border:1px solid rgba(127,127,127,.4);padding:6px 10px;background:var(--card-background-color,#fff);color:var(--primary-text-color,#222)}.pwl{font-size:12.5px;min-width:96px}.pwr+.pwi+.pwr{margin-top:6px}.pwi{font-size:12px;color:var(--secondary-text-color,#666);margin-top:4px;min-height:15px}
+.pw{margin-bottom:10px}.pws{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pm.on{background:#fa6831;background:color-mix(in srgb,#fa6831 70%,#000);color:#fff;font-weight:700}.pwr{display:flex;align-items:center;gap:8px}.pin{font:inherit;width:110px;min-height:36px;box-sizing:border-box;border-radius:8px;border:1px solid rgba(127,127,127,.4);padding:6px 10px;background:var(--card-background-color,#fff);color:var(--primary-text-color,#222)}.pwl{font-size:12.5px;min-width:96px}.pwr+.pwi+.pwr{margin-top:6px}.pwi{font-size:12px;color:var(--secondary-text-color,#666);margin-top:4px;min-height:15px}
 .pka{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.fx{flex:1}
 ${c.view === 'log' ? '.st{margin-top:6px;border-top:none;padding-top:0}' : ''}</style>`;
     if (c.view === 'log') { this.shadowRoot.innerHTML = `${CSS}<ha-card><div class="hd"><div class="tt">${esc(c.title || T.log)}</div></div>${stats.replace(`<div class="sh">${T.log}</div>`, '')}</ha-card>`; return; }
     this.shadowRoot.innerHTML = `${CSS}<ha-card><div class="hd"><div class="tt">${esc(c.title || 'Prusa XL')}</div><span class="pl ${lvl}">${LBL[sv] || esc(sv)}</span></div>
 ${pic}${spl}
-${job && pr != null ? `<div class="pb"><div class="pf" style="width:${pr}%"></div></div>` : ''}
+${job && pr != null ? `<div class="pb" role="progressbar" aria-label="${esc(file || T.st.printing)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pr)}"><div class="pf" style="width:${pr}%"></div></div>` : ''}
 ${file && job ? `<div class="fn">${esc(file)}</div>` : ''}${eta ? `<div class="su">${eta}</div>` : ''}
 ${!off && (mat || sp) ? `<div class="cps">${mat ? `<span class="cp">🧵 ${esc(mat)}</span>` : ''}${sp && printing ? `<span class="cp">⚡ ${esc(sp)} % ${T.speed}</span>` : ''}</div>` : ''}
 ${off ? `<div class="no">${T.offText}</div>` : ''}
@@ -216,7 +251,7 @@ ${acts ? `<div class="ac">${acts}</div>` : ''}${c.show_log === false ? '' : stat
     R.querySelectorAll('.pka button').forEach((b) => b.addEventListener('click', () => { const a = b.dataset.a, t = this._pick.tool; if (a === 'clear') { this._assign(t, null); return; } if (a === 'info' && SPL[t - 1]) this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: SPL[t - 1].id }, bubbles: true, composed: true })); this._pick = null; this._render(ids); }));
     const pin = R.querySelector('.pin:not(.pp)'), pwi = R.querySelector('.pwi'), ppin = R.querySelector('.pp'), pph = R.querySelector('.pph');
     const hint = () => { if (!pwi || !this._pick) return; const sp0 = SPL[this._pick.tool - 1], pv = this._pick.price == null ? NaN : this._num(this._pick.price), sp = sp0 && pv > 0 ? Object.assign({}, sp0, { ppg: pv / sp0.iw }) : sp0 && this._pick.price != null && String(this._pick.price).trim() !== '' ? Object.assign({}, sp0, { ppg: null }) : sp0, v = this._num(this._pick.val);
-      if (pph) pph.textContent = sp && sp.ppg ? this._money(sp.ppg * 1000) + ' ' + T.perKg + ' · ' + T.worth + ' ' + this._money(sp.rem * sp.ppg) : T.noPrice; pwi.textContent = !sp ? '' : this._pick.mode === 'rem' ? T.before + Math.round(sp.rem) + ' g' : isNaN(v) ? T.remNow + Math.round(sp.rem) + ' g' : T.remAfter + (Math.round((sp.rem - v) * 10) / 10).toLocaleString(T.loc) + ' g' + (sp.ppg && v > 0 ? ' · ' + T.cost + ' ' + this._money(v * sp.ppg) : ''); };
+      if (pph) pph.textContent = sp && sp.ppg ? this._money(sp.ppg * 1000) + ' ' + T.perKg + ' · ' + T.worth + ' ' + this._money(sp.rem * sp.ppg) : T.noPrice; pwi.textContent = !sp ? '' : this._pick.mode === 'rem' ? T.before + Math.round(sp.rem) + ' g' : isNaN(v) ? T.remNow + Math.round(sp.rem) + ' g' : T.remAfter + (Math.round((sp.rem - v) * 10) / 10).toLocaleString(PXC_F.n) + ' g' + (sp.ppg && v > 0 ? ' · ' + T.cost + ' ' + this._money(v * sp.ppg) : ''); };
     hint();
     if (ppin) { ppin.addEventListener('input', () => { this._pick.price = ppin.value; hint(); }); ppin.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { this._pick.price = ppin.value; this._weight(); } }); }
     if (pin) { pin.addEventListener('input', () => { this._pick.val = pin.value; hint(); }); pin.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { this._pick.val = pin.value; this._weight(); } }); }
