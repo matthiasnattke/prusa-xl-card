@@ -29,6 +29,10 @@
   "Prints done": "Tamamlanan baskılar",
   "Prints cancelled": "İptal edilen baskılar",
   "Print time": "Baskı süresi",
+  "Print log as a to-do list": "Yapılacaklar listesi olarak baskı günlüğü",
+  "Rows in the print log": "Baskı günlüğündeki satırlar",
+  "Show cost and price per print": "Baskı başına maliyeti ve fiyatı göster",
+  "Days in which the used amount can be changed (0 = always)": "Kullanılan miktarın değiştirilebildiği günler (0 = her zaman)",
   "Off": "Kapalı",
   "ready": "hazır",
   "busy": "meşgul",
@@ -62,5 +66,11 @@
   "Remaining value": "Kalan değer",
   "No price, no cost estimate": "Fiyat olmadan maliyet tahmini yapılamaz",
   "Remaining": "Kalan",
-  "Remaining after": "Geriye kalacak"
+  "Remaining after": "Geriye kalacak",
+  "Used amount": "Kullanılan miktar",
+  "Price": "Fiyat",
+  "planned": "planlandı",
+  "Also subtract in Spoolman": "Spoolman içinde de düş",
+  "Show all {0} prints": "{0} baskının tümünü göster",
+  "Show less": "Daha az göster"
 }

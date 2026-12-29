@@ -29,6 +29,10 @@
   "Prints done": "முடிந்த அச்சுகள்",
   "Prints cancelled": "ரத்தான அச்சுகள்",
   "Print time": "அச்சு நேரம்",
+  "Print log as a to-do list": "செய்ய வேண்டியவை பட்டியலாக அச்சுப் பதிவு",
+  "Rows in the print log": "அச்சுப் பதிவின் வரிசைகள்",
+  "Show cost and price per print": "ஒவ்வொரு அச்சின் செலவையும் விலையையும் காட்டு",
+  "Days in which the used amount can be changed (0 = always)": "பயன்படுத்திய அளவை மாற்றக்கூடிய நாட்கள் (0 = எப்போதும்)",
   "Off": "அணைப்பு",
   "ready": "தயார்",
   "busy": "வேலையில்",
@@ -62,5 +66,11 @@
   "Remaining value": "மீதமுள்ள மதிப்பு",
   "No price, no cost estimate": "விலை இல்லாமல் செலவை மதிப்பிட முடியாது",
   "Remaining": "மீதம்",
-  "Remaining after": "மீதமிருக்கும்"
+  "Remaining after": "மீதமிருக்கும்",
+  "Used amount": "பயன்படுத்திய அளவு",
+  "Price": "விலை",
+  "planned": "திட்டமிடப்பட்டது",
+  "Also subtract in Spoolman": "Spoolman-லும் கழி",
+  "Show all {0} prints": "எல்லா {0} அச்சுகளையும் காட்டு",
+  "Show less": "குறைவாகக் காட்டு"
 }

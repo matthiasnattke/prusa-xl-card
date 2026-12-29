@@ -29,6 +29,10 @@
   "Prints done": "Končani tiski",
   "Prints cancelled": "Preklicani tiski",
   "Print time": "Čas tiskanja",
+  "Print log as a to-do list": "Dnevnik tiskanja kot seznam opravil",
+  "Rows in the print log": "Vrstice v dnevniku tiskanja",
+  "Show cost and price per print": "Prikaži strošek in ceno na tisk",
+  "Days in which the used amount can be changed (0 = always)": "Dnevi, ko je porabljeno količino mogoče spremeniti (0 = vedno)",
   "Off": "Izklopljeno",
   "ready": "pripravljen",
   "busy": "zaseden",
@@ -62,5 +66,11 @@
   "Remaining value": "Preostala vrednost",
   "No price, no cost estimate": "Brez cene ni ocene stroška",
   "Remaining": "Ostane",
-  "Remaining after": "Nato ostane"
+  "Remaining after": "Nato ostane",
+  "Used amount": "Porabljena količina",
+  "Price": "Cena",
+  "planned": "načrtovano",
+  "Also subtract in Spoolman": "Odštej tudi v Spoolman",
+  "Show all {0} prints": "Prikaži vse tiske ({0})",
+  "Show less": "Prikaži manj"
 }

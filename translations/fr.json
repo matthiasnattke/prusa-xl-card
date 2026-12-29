@@ -29,6 +29,10 @@
   "Prints done": "Impressions terminées",
   "Prints cancelled": "Impressions annulées",
   "Print time": "Temps d’impression",
+  "Print log as a to-do list": "Journal d’impression sous forme de liste de tâches",
+  "Rows in the print log": "Lignes du journal d’impression",
+  "Show cost and price per print": "Afficher le coût et le prix par impression",
+  "Days in which the used amount can be changed (0 = always)": "Jours pendant lesquels la quantité utilisée peut être modifiée (0 = toujours)",
   "Off": "Arrêt",
   "ready": "prête",
   "busy": "occupée",
@@ -62,5 +66,11 @@
   "Remaining value": "Valeur restante",
   "No price, no cost estimate": "Pas de prix, pas d’estimation du coût",
   "Remaining": "Reste",
-  "Remaining after": "Restera"
+  "Remaining after": "Restera",
+  "Used amount": "Quantité utilisée",
+  "Price": "Prix",
+  "planned": "prévu",
+  "Also subtract in Spoolman": "Déduire aussi dans Spoolman",
+  "Show all {0} prints": "Afficher les {0} impressions",
+  "Show less": "Afficher moins"
 }

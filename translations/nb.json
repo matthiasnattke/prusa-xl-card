@@ -29,6 +29,10 @@
   "Prints done": "Ferdige utskrifter",
   "Prints cancelled": "Avbrutte utskrifter",
   "Print time": "Utskriftstid",
+  "Print log as a to-do list": "Utskriftslogg som gjøremålsliste",
+  "Rows in the print log": "Rader i utskriftsloggen",
+  "Show cost and price per print": "Vis kostnad og pris per utskrift",
+  "Days in which the used amount can be changed (0 = always)": "Dager der brukt mengde kan endres (0 = alltid)",
   "Off": "Av",
   "ready": "klar",
   "busy": "opptatt",
@@ -62,5 +66,11 @@
   "Remaining value": "Restverdi",
   "No price, no cost estimate": "Uten pris ikke noe kostnadsanslag",
   "Remaining": "Gjenstår",
-  "Remaining after": "Gjenstår etterpå"
+  "Remaining after": "Gjenstår etterpå",
+  "Used amount": "Brukt mengde",
+  "Price": "Pris",
+  "planned": "planlagt",
+  "Also subtract in Spoolman": "Trekk også fra i Spoolman",
+  "Show all {0} prints": "Vis alle {0} utskrifter",
+  "Show less": "Vis færre"
 }

@@ -29,6 +29,10 @@
   "Prints done": "Printiau wedi'u cwblhau",
   "Prints cancelled": "Printiau wedi'u canslo",
   "Print time": "Amser argraffu",
+  "Print log as a to-do list": "Log argraffu fel rhestr o bethau i'w gwneud",
+  "Rows in the print log": "Rhesi yn y log argraffu",
+  "Show cost and price per print": "Dangos cost a phris pob print",
+  "Days in which the used amount can be changed (0 = always)": "Dyddiau pan ellir newid y swm a ddefnyddiwyd (0 = bob amser)",
   "Off": "Wedi diffodd",
   "ready": "barod",
   "busy": "prysur",
@@ -62,5 +66,11 @@
   "Remaining value": "Gwerth sy'n weddill",
   "No price, no cost estimate": "Heb bris ni ellir amcangyfrif y gost",
   "Remaining": "Yn weddill",
-  "Remaining after": "Bydd yn weddill"
+  "Remaining after": "Bydd yn weddill",
+  "Used amount": "Swm a ddefnyddiwyd",
+  "Price": "Pris",
+  "planned": "wedi'i gynllunio",
+  "Also subtract in Spoolman": "Tynnu yn Spoolman hefyd",
+  "Show all {0} prints": "Dangos pob un o'r {0} print",
+  "Show less": "Dangos llai"
 }

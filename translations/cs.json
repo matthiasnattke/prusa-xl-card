@@ -29,6 +29,10 @@
   "Prints done": "Dokončené tisky",
   "Prints cancelled": "Zrušené tisky",
   "Print time": "Doba tisku",
+  "Print log as a to-do list": "Deník tisku jako seznam úkolů",
+  "Rows in the print log": "Řádky v deníku tisku",
+  "Show cost and price per print": "Zobrazit náklady a cenu za tisk",
+  "Days in which the used amount can be changed (0 = always)": "Dny, po které lze použité množství měnit (0 = vždy)",
   "Off": "Vypnuto",
   "ready": "připravena",
   "busy": "zaneprázdněna",
@@ -62,5 +66,11 @@
   "Remaining value": "Zbývající hodnota",
   "No price, no cost estimate": "Bez ceny nelze odhadnout náklady",
   "Remaining": "Zbývá",
-  "Remaining after": "Potom zbude"
+  "Remaining after": "Potom zbude",
+  "Used amount": "Použité množství",
+  "Price": "Cena",
+  "planned": "plánováno",
+  "Also subtract in Spoolman": "Odečíst také ve Spoolman",
+  "Show all {0} prints": "Zobrazit všechny tisky ({0})",
+  "Show less": "Zobrazit méně"
 }

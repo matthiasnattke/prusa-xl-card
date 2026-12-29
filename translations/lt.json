@@ -29,6 +29,10 @@
   "Prints done": "Baigti spausdinimai",
   "Prints cancelled": "Atšaukti spausdinimai",
   "Print time": "Spausdinimo laikas",
+  "Print log as a to-do list": "Spausdinimo žurnalas kaip užduočių sąrašas",
+  "Rows in the print log": "Eilutės spausdinimo žurnale",
+  "Show cost and price per print": "Rodyti kiekvieno spaudinio sąnaudas ir kainą",
+  "Days in which the used amount can be changed (0 = always)": "Dienos, kai galima keisti sunaudotą kiekį (0 = visada)",
   "Off": "Išjungta",
   "ready": "paruoštas",
   "busy": "užimtas",
@@ -62,5 +66,11 @@
   "Remaining value": "Likusi vertė",
   "No price, no cost estimate": "Be kainos sąnaudų įvertinti negalima",
   "Remaining": "Liko",
-  "Remaining after": "Paskui liks"
+  "Remaining after": "Paskui liks",
+  "Used amount": "Sunaudotas kiekis",
+  "Price": "Kaina",
+  "planned": "suplanuota",
+  "Also subtract in Spoolman": "Atimti ir Spoolman programoje",
+  "Show all {0} prints": "Rodyti visus spaudinius ({0})",
+  "Show less": "Rodyti mažiau"
 }

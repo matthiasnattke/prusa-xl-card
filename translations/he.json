@@ -29,6 +29,10 @@
   "Prints done": "הדפסות שהושלמו",
   "Prints cancelled": "הדפסות שבוטלו",
   "Print time": "זמן הדפסה",
+  "Print log as a to-do list": "יומן הדפסות כרשימת מטלות",
+  "Rows in the print log": "שורות ביומן ההדפסות",
+  "Show cost and price per print": "הצגת עלות ומחיר לכל הדפסה",
+  "Days in which the used amount can be changed (0 = always)": "ימים שבהם אפשר לשנות את הכמות שנוצלה (0 = תמיד)",
   "Off": "כבוי",
   "ready": "מוכנה",
   "busy": "עסוקה",
@@ -62,5 +66,11 @@
   "Remaining value": "ערך שנותר",
   "No price, no cost estimate": "ללא מחיר אין הערכת עלות",
   "Remaining": "נותר",
-  "Remaining after": "יישאר"
+  "Remaining after": "יישאר",
+  "Used amount": "כמות שנוצלה",
+  "Price": "מחיר",
+  "planned": "מתוכנן",
+  "Also subtract in Spoolman": "להפחית גם ב-Spoolman",
+  "Show all {0} prints": "הצגת כל {0} ההדפסות",
+  "Show less": "הצגת פחות"
 }

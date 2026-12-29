@@ -29,6 +29,10 @@
   "Prints done": "పూర్తైన ప్రింట్‌లు",
   "Prints cancelled": "రద్దైన ప్రింట్‌లు",
   "Print time": "ప్రింట్ సమయం",
+  "Print log as a to-do list": "చేయవలసిన పనుల జాబితాగా ప్రింట్ లాగ్",
+  "Rows in the print log": "ప్రింట్ లాగ్‌లోని వరుసలు",
+  "Show cost and price per print": "ప్రతి ప్రింట్ ఖర్చు, ధర చూపు",
+  "Days in which the used amount can be changed (0 = always)": "వాడిన పరిమాణాన్ని మార్చగల రోజులు (0 = ఎల్లప్పుడూ)",
   "Off": "ఆఫ్",
   "ready": "సిద్ధం",
   "busy": "పనిలో ఉంది",
@@ -62,5 +66,11 @@
   "Remaining value": "మిగిలిన విలువ",
   "No price, no cost estimate": "ధర లేకుండా ఖర్చు అంచనా లేదు",
   "Remaining": "మిగిలింది",
-  "Remaining after": "మిగిలేది"
+  "Remaining after": "మిగిలేది",
+  "Used amount": "వాడిన పరిమాణం",
+  "Price": "ధర",
+  "planned": "ప్రణాళిక",
+  "Also subtract in Spoolman": "Spoolman లో కూడా తీసివేయి",
+  "Show all {0} prints": "అన్ని {0} ప్రింట్‌లను చూపు",
+  "Show less": "తక్కువ చూపు"
 }

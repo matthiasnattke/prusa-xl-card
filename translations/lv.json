@@ -29,6 +29,10 @@
   "Prints done": "Pabeigtās drukas",
   "Prints cancelled": "Atceltās drukas",
   "Print time": "Drukas laiks",
+  "Print log as a to-do list": "Drukas žurnāls kā uzdevumu saraksts",
+  "Rows in the print log": "Rindas drukas žurnālā",
+  "Show cost and price per print": "Rādīt katras drukas izmaksas un cenu",
+  "Days in which the used amount can be changed (0 = always)": "Dienas, kurās var mainīt izlietoto daudzumu (0 = vienmēr)",
   "Off": "Izslēgts",
   "ready": "gatavs",
   "busy": "aizņemts",
@@ -62,5 +66,11 @@
   "Remaining value": "Atlikusī vērtība",
   "No price, no cost estimate": "Bez cenas izmaksas nevar aplēst",
   "Remaining": "Atlicis",
-  "Remaining after": "Pēc tam paliks"
+  "Remaining after": "Pēc tam paliks",
+  "Used amount": "Izlietotais daudzums",
+  "Price": "Cena",
+  "planned": "plānots",
+  "Also subtract in Spoolman": "Atņemt arī Spoolman",
+  "Show all {0} prints": "Rādīt visas {0} drukas",
+  "Show less": "Rādīt mazāk"
 }

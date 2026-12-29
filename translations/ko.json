@@ -29,6 +29,10 @@
   "Prints done": "완료된 출력",
   "Prints cancelled": "취소된 출력",
   "Print time": "출력 시간",
+  "Print log as a to-do list": "할 일 목록으로 된 출력 기록",
+  "Rows in the print log": "출력 기록의 행 수",
+  "Show cost and price per print": "출력별 비용과 가격 표시",
+  "Days in which the used amount can be changed (0 = always)": "사용한 양을 변경할 수 있는 일수(0 = 항상)",
   "Off": "끔",
   "ready": "준비됨",
   "busy": "사용 중",
@@ -62,5 +66,11 @@
   "Remaining value": "남은 가치",
   "No price, no cost estimate": "가격이 없어 비용을 추정할 수 없습니다",
   "Remaining": "남음",
-  "Remaining after": "이후 남는 양"
+  "Remaining after": "이후 남는 양",
+  "Used amount": "사용한 양",
+  "Price": "가격",
+  "planned": "예정",
+  "Also subtract in Spoolman": "Spoolman에서도 빼기",
+  "Show all {0} prints": "출력 {0}건 모두 보기",
+  "Show less": "간단히 보기"
 }

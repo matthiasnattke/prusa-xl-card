@@ -29,6 +29,10 @@
   "Prints done": "Befejezett nyomtatások",
   "Prints cancelled": "Megszakított nyomtatások",
   "Print time": "Nyomtatási idő",
+  "Print log as a to-do list": "Nyomtatási napló teendőlistaként",
+  "Rows in the print log": "A nyomtatási napló sorai",
+  "Show cost and price per print": "Költség és ár megjelenítése nyomtatásonként",
+  "Days in which the used amount can be changed (0 = always)": "Ennyi napig módosítható a felhasznált mennyiség (0 = mindig)",
   "Off": "Ki",
   "ready": "kész",
   "busy": "foglalt",
@@ -62,5 +66,11 @@
   "Remaining value": "Maradványérték",
   "No price, no cost estimate": "Ár nélkül nincs költségbecslés",
   "Remaining": "Marad",
-  "Remaining after": "Utána marad"
+  "Remaining after": "Utána marad",
+  "Used amount": "Felhasznált mennyiség",
+  "Price": "Ár",
+  "planned": "tervezett",
+  "Also subtract in Spoolman": "Levonás a Spoolman rendszerben is",
+  "Show all {0} prints": "Mind a(z) {0} nyomtatás megjelenítése",
+  "Show less": "Kevesebb megjelenítése"
 }

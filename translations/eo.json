@@ -29,6 +29,10 @@
   "Prints done": "Finitaj printaĵoj",
   "Prints cancelled": "Nuligitaj printaĵoj",
   "Print time": "Printotempo",
+  "Print log as a to-do list": "Printprotokolo kiel tasklisto",
+  "Rows in the print log": "Vicoj en la printprotokolo",
+  "Show cost and price per print": "Montri koston kaj prezon por ĉiu printaĵo",
+  "Days in which the used amount can be changed (0 = always)": "Tagoj, en kiuj la uzita kvanto estas ŝanĝebla (0 = ĉiam)",
   "Off": "Malŝaltita",
   "ready": "preta",
   "busy": "okupita",
@@ -62,5 +66,11 @@
   "Remaining value": "Restanta valoro",
   "No price, no cost estimate": "Sen prezo ne eblas taksi la koston",
   "Remaining": "Restas",
-  "Remaining after": "Restos"
+  "Remaining after": "Restos",
+  "Used amount": "Uzita kvanto",
+  "Price": "Prezo",
+  "planned": "planita",
+  "Also subtract in Spoolman": "Subtrahi ankaŭ en Spoolman",
+  "Show all {0} prints": "Montri ĉiujn {0} printaĵojn",
+  "Show less": "Montri malpli"
 }

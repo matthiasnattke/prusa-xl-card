@@ -29,6 +29,10 @@
   "Prints done": "Imprimări finalizate",
   "Prints cancelled": "Imprimări anulate",
   "Print time": "Timp de imprimare",
+  "Print log as a to-do list": "Jurnal de imprimare ca listă de sarcini",
+  "Rows in the print log": "Rânduri în jurnalul de imprimare",
+  "Show cost and price per print": "Afișează costul și prețul pe imprimare",
+  "Days in which the used amount can be changed (0 = always)": "Zile în care cantitatea folosită poate fi modificată (0 = mereu)",
   "Off": "Oprit",
   "ready": "pregătită",
   "busy": "ocupată",
@@ -62,5 +66,11 @@
   "Remaining value": "Valoare rămasă",
   "No price, no cost estimate": "Fără preț nu există estimare de cost",
   "Remaining": "Rămas",
-  "Remaining after": "Va rămâne"
+  "Remaining after": "Va rămâne",
+  "Used amount": "Cantitate folosită",
+  "Price": "Preț",
+  "planned": "planificat",
+  "Also subtract in Spoolman": "Scade și în Spoolman",
+  "Show all {0} prints": "Afișează toate imprimările ({0})",
+  "Show less": "Afișează mai puține"
 }

@@ -29,6 +29,10 @@
   "Prints done": "Voltooide drukke",
   "Prints cancelled": "Gekanselleerde drukke",
   "Print time": "Druktyd",
+  "Print log as a to-do list": "Druklogboek as ’n taaklys",
+  "Rows in the print log": "Rye in die druklogboek",
+  "Show cost and price per print": "Wys koste en prys per druk",
+  "Days in which the used amount can be changed (0 = always)": "Dae waarin die gebruikte hoeveelheid verander kan word (0 = altyd)",
   "Off": "Af",
   "ready": "gereed",
   "busy": "besig",
@@ -62,5 +66,11 @@
   "Remaining value": "Oorblywende waarde",
   "No price, no cost estimate": "Sonder prys geen kosteskatting nie",
   "Remaining": "Oor",
-  "Remaining after": "Sal oorbly"
+  "Remaining after": "Sal oorbly",
+  "Used amount": "Gebruikte hoeveelheid",
+  "Price": "Prys",
+  "planned": "beplan",
+  "Also subtract in Spoolman": "Trek ook in Spoolman af",
+  "Show all {0} prints": "Wys al {0} drukke",
+  "Show less": "Wys minder"
 }

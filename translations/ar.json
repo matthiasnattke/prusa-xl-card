@@ -29,6 +29,10 @@
   "Prints done": "الطبعات المكتملة",
   "Prints cancelled": "الطبعات الملغاة",
   "Print time": "مدة الطباعة",
+  "Print log as a to-do list": "سجل الطباعة كقائمة مهام",
+  "Rows in the print log": "الصفوف في سجل الطباعة",
+  "Show cost and price per print": "عرض التكلفة والسعر لكل عملية طباعة",
+  "Days in which the used amount can be changed (0 = always)": "عدد الأيام التي يمكن فيها تغيير الكمية المستخدمة (0 = دائمًا)",
   "Off": "إيقاف",
   "ready": "جاهزة",
   "busy": "مشغولة",
@@ -62,5 +66,11 @@
   "Remaining value": "القيمة المتبقية",
   "No price, no cost estimate": "لا يمكن تقدير التكلفة دون سعر",
   "Remaining": "المتبقي",
-  "Remaining after": "سيتبقى"
+  "Remaining after": "سيتبقى",
+  "Used amount": "الكمية المستخدمة",
+  "Price": "السعر",
+  "planned": "مخطط",
+  "Also subtract in Spoolman": "الخصم في Spoolman أيضًا",
+  "Show all {0} prints": "عرض جميع عمليات الطباعة ({0})",
+  "Show less": "عرض أقل"
 }

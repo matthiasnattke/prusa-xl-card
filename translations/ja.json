@@ -29,6 +29,10 @@
   "Prints done": "完了した印刷",
   "Prints cancelled": "中止した印刷",
   "Print time": "印刷時間",
+  "Print log as a to-do list": "To-doリストとしての印刷記録",
+  "Rows in the print log": "印刷記録の行数",
+  "Show cost and price per print": "印刷ごとの費用と価格を表示",
+  "Days in which the used amount can be changed (0 = always)": "使用した量を変更できる日数（0 = 常に）",
   "Off": "オフ",
   "ready": "準備完了",
   "busy": "使用中",
@@ -62,5 +66,11 @@
   "Remaining value": "残りの価値",
   "No price, no cost estimate": "価格がないため費用を計算できません",
   "Remaining": "残り",
-  "Remaining after": "差し引き後の残り"
+  "Remaining after": "差し引き後の残り",
+  "Used amount": "使用した量",
+  "Price": "価格",
+  "planned": "予定",
+  "Also subtract in Spoolman": "Spoolman でも差し引く",
+  "Show all {0} prints": "{0} 件の印刷をすべて表示",
+  "Show less": "表示を減らす"
 }

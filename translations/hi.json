@@ -29,6 +29,10 @@
   "Prints done": "पूरे हुए प्रिंट",
   "Prints cancelled": "रद्द किए गए प्रिंट",
   "Print time": "प्रिंट समय",
+  "Print log as a to-do list": "कार्य सूची के रूप में प्रिंट लॉग",
+  "Rows in the print log": "प्रिंट लॉग की पंक्तियाँ",
+  "Show cost and price per print": "हर प्रिंट की लागत और कीमत दिखाएँ",
+  "Days in which the used amount can be changed (0 = always)": "जितने दिन उपयोग की गई मात्रा बदली जा सकती है (0 = हमेशा)",
   "Off": "बंद",
   "ready": "तैयार",
   "busy": "व्यस्त",
@@ -62,5 +66,11 @@
   "Remaining value": "शेष मूल्य",
   "No price, no cost estimate": "मूल्य के बिना लागत का अनुमान नहीं",
   "Remaining": "शेष",
-  "Remaining after": "शेष रहेगा"
+  "Remaining after": "शेष रहेगा",
+  "Used amount": "उपयोग की गई मात्रा",
+  "Price": "कीमत",
+  "planned": "नियोजित",
+  "Also subtract in Spoolman": "Spoolman में भी घटाएँ",
+  "Show all {0} prints": "सभी {0} प्रिंट दिखाएँ",
+  "Show less": "कम दिखाएँ"
 }

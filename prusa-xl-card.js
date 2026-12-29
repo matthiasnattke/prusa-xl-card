@@ -1,7 +1,7 @@
 /* Prusa XL Card – the Prusa XL (or another PrusaLink printer) as a drawing with tool changer, growing print, progress and job buttons.
    Optional: Spoolman spools on the tool heads (tap a head to load a spool, subtract usage, set the price) and a print log.
    All Home Assistant languages, follows the Home Assistant language.  MIT License – see LICENSE */
-const PXC_VERSION = '1.1.0';
+const PXC_VERSION = '1.2.0';
 const PXC_I18N = {
   en: {
     loc: 'en-GB', prefix: 'Please set prefix (the entity ID of your printer without "sensor.", e.g. prusa_xl)',
@@ -12,6 +12,7 @@ const PXC_I18N = {
     filFor: (t) => `Filament for T${t}`, empty_head: 'nothing loaded', subtract: 'Subtract usage', remaining: 'Remaining', price: 'Spool price', pricePh: 'e.g. 19.99', save: 'Save', other: 'Load another spool', clear: 'Clear head', details: 'Details', close: 'Cancel',
     errPrice: 'Please enter a valid price, e.g. 19.99.', errUse: 'Please enter the used weight in grams.', errRem: 'Please enter a remaining weight of 0 g or more.', errBig: (n) => `The used weight is larger than what is left (${n} g).`, saving: (n) => `Saving ${n} …`, saveFail: 'Saving failed: ', back: (n, box) => `${n} back to ${box} …`, clearing: (n) => `Clearing ${n} …`, loading: (t, n) => `Loading T${t} with ${n} …`, savingShort: 'Saving …',
     speed: 'speed', cost: 'cost ≈', perKg: 'per kg', worth: 'remaining worth ≈', noPrice: 'no price, no cost estimate', remNow: 'Remaining now: ', remAfter: 'Remaining after: ', before: 'currently ',
+    filament: 'Filament', material: 'Material', used: 'Used amount', onePrice: 'Price', planned: 'planned', runs: 'printing', also: 'Also subtract in Spoolman', showAll: 'Show all {0} prints', showLess: 'Show less',
   },
   de: {
     loc: 'de-DE', prefix: 'Bitte prefix angeben (Entitäts-ID des Druckers ohne "sensor.", z. B. prusa_xl)',
@@ -22,6 +23,7 @@ const PXC_I18N = {
     filFor: (t) => `Filament für T${t}`, empty_head: 'nichts eingelegt', subtract: 'Verbrauch abziehen', remaining: 'Restmenge', price: 'Preis der Spule', pricePh: 'z. B. 19,99', save: 'Speichern', other: 'Andere Spule einlegen', clear: 'Kopf leeren', details: 'Details', close: 'Abbrechen',
     errPrice: 'Bitte einen gültigen Preis eingeben, z. B. 19,99.', errUse: 'Bitte den Verbrauch in Gramm eingeben.', errRem: 'Bitte eine Restmenge ab 0 g eingeben.', errBig: (n) => `Der Verbrauch ist größer als die Restmenge (${n} g).`, saving: (n) => `Speichere Menge von ${n} …`, saveFail: 'Speichern fehlgeschlagen: ', back: (n, box) => `${n} zurück in ${box} …`, clearing: (n) => `Nehme ${n} vom Druckkopf …`, loading: (t, n) => `Belege T${t} mit ${n} …`, savingShort: 'Speichere …',
     speed: 'Tempo', cost: 'Kosten ≈', perKg: 'pro kg', worth: 'Restwert ≈', noPrice: 'ohne Preis keine Kostenschätzung', remNow: 'Rest jetzt: ', remAfter: 'Rest danach: ', before: 'bisher ',
+    filament: 'Filament', material: 'Material', used: 'Verbrauch', onePrice: 'Preis', planned: 'geplant', runs: 'läuft', also: 'Gleich in Spoolman abziehen', showAll: 'Alle {0} Drucke anzeigen', showLess: 'Weniger anzeigen',
   },
 };
 // English and German are built in. All other languages of Home Assistant are in prusa-xl-card-lang.js (made from translations/*.json) and are loaded when needed.
@@ -45,10 +47,10 @@ const PXC_LANG = (h) => {
 // Labels of the visual editor follow the language of the Home Assistant user.
 const PXC_UI = (o) => { const el = document.querySelector('home-assistant'); return o[PXC_LANG(el && el.hass)]; };
 const PXC_FORM = {
-  en: { prefix: 'Printer', prefix_: 'Entity ID of the status sensor without "sensor.", e.g. prusa_xl', title: 'Title', view: 'View', full: 'Printer', log: 'Print log only', tools: 'Tool heads', spoolman: 'Show Spoolman spools', spool_location: 'Spoolman location of the printer', storage_location: 'Storage location', storage_location_: 'Where a spool goes when it is taken off a head', low: 'Running low below', show_log: 'Show the print log', advanced: 'Advanced', thumbnails: 'Folder with thumbnails', currency: 'Currency', wait_ms: 'Pause when changing a spool', entities: 'Choose entities yourself', progress: 'Progress', file: 'File name', done: 'Print finish', start: 'Print start', speed: 'Print speed', material: 'Material', pause: 'Pause', resume: 'Resume', cancel: 'Cancel', camera: 'Preview', n_ok: 'Prints done', n_bad: 'Prints cancelled', mins: 'Print minutes' },
-  de: { prefix: 'Drucker', prefix_: 'Entitäts-ID des Statussensors ohne „sensor.“, z. B. prusa_xl', title: 'Titel', view: 'Ansicht', full: 'Drucker', log: 'Nur Druckprotokoll', tools: 'Druckköpfe', spoolman: 'Spoolman-Spulen anzeigen', spool_location: 'Spoolman-Lagerort des Druckers', storage_location: 'Lagerort für abgenommene Spulen', storage_location_: 'Dorthin kommt eine Spule, wenn sie vom Druckkopf genommen wird', low: 'Fast leer unter', show_log: 'Druckprotokoll anzeigen', advanced: 'Erweitert', thumbnails: 'Ordner mit Vorschaubildern', currency: 'Währung', wait_ms: 'Pause beim Spulenwechsel', entities: 'Entitäten selbst wählen', progress: 'Fortschritt', file: 'Dateiname', done: 'Druck fertig', start: 'Druckstart', speed: 'Druckgeschwindigkeit', material: 'Material', pause: 'Pausieren', resume: 'Fortsetzen', cancel: 'Abbrechen', camera: 'Vorschau', n_ok: 'Fertige Drucke', n_bad: 'Abgebrochene Drucke', mins: 'Druckminuten' },
+  en: { prefix: 'Printer', prefix_: 'Entity ID of the status sensor without "sensor.", e.g. prusa_xl', title: 'Title', view: 'View', full: 'Printer', log: 'Print log only', tools: 'Tool heads', spoolman: 'Show Spoolman spools', spool_location: 'Spoolman location of the printer', storage_location: 'Storage location', storage_location_: 'Where a spool goes when it is taken off a head', low: 'Running low below', show_log: 'Show the print log', advanced: 'Advanced', thumbnails: 'Folder with thumbnails', currency: 'Currency', wait_ms: 'Pause when changing a spool', entities: 'Choose entities yourself', progress: 'Progress', file: 'File name', done: 'Print finish', start: 'Print start', speed: 'Print speed', material: 'Material', pause: 'Pause', resume: 'Resume', cancel: 'Cancel', camera: 'Preview', n_ok: 'Prints done', n_bad: 'Prints cancelled', mins: 'Print minutes', book: 'Print log as a to-do list', log_max: 'Rows in the print log', prices: 'Show cost and price per print', lock_days: 'Days in which the used amount can be changed (0 = always)' },
+  de: { prefix: 'Drucker', prefix_: 'Entitäts-ID des Statussensors ohne „sensor.“, z. B. prusa_xl', title: 'Titel', view: 'Ansicht', full: 'Drucker', log: 'Nur Druckprotokoll', tools: 'Druckköpfe', spoolman: 'Spoolman-Spulen anzeigen', spool_location: 'Spoolman-Lagerort des Druckers', storage_location: 'Lagerort für abgenommene Spulen', storage_location_: 'Dorthin kommt eine Spule, wenn sie vom Druckkopf genommen wird', low: 'Fast leer unter', show_log: 'Druckprotokoll anzeigen', advanced: 'Erweitert', thumbnails: 'Ordner mit Vorschaubildern', currency: 'Währung', wait_ms: 'Pause beim Spulenwechsel', entities: 'Entitäten selbst wählen', progress: 'Fortschritt', file: 'Dateiname', done: 'Druck fertig', start: 'Druckstart', speed: 'Druckgeschwindigkeit', material: 'Material', pause: 'Pausieren', resume: 'Fortsetzen', cancel: 'Abbrechen', camera: 'Vorschau', n_ok: 'Fertige Drucke', n_bad: 'Abgebrochene Drucke', mins: 'Druckminuten', book: 'Druckbuch als To-do-Liste', log_max: 'Zeilen im Druckbuch', prices: 'Kosten und Preis je Druck zeigen', lock_days: 'Verbrauch änderbar bis (Tage nach dem Druck, 0 = immer)' },
 };
-const PXC_ENT = { progress: 'sensor', file: 'sensor', done: 'sensor', start: 'sensor', speed: 'sensor', material: 'sensor', pause: 'button', resume: 'button', cancel: 'button', camera: 'camera', n_ok: 'counter', n_bad: 'counter', mins: 'input_number', log: 'input_text' };
+const PXC_ENT = { progress: 'sensor', file: 'sensor', done: 'sensor', start: 'sensor', speed: 'sensor', material: 'sensor', pause: 'button', resume: 'button', cancel: 'button', camera: 'camera', n_ok: 'counter', n_bad: 'counter', mins: 'input_number', log: 'input_text', book: 'todo' };
 const pxcIs = (h, id) => { const s = h && h.states && h.states[id], e = h && h.entities && h.entities[id], o = (s && s.attributes && s.attributes.options) || []; return !!s && /^sensor\.[a-z0-9_]+$/.test(id) && Array.isArray(o) && o.includes('printing') && (!e || !e.platform || e.platform === 'prusalink'); };
 // Numbers and times follow the user's Home Assistant profile (number format, 12/24 hours).
 let PXC_F = { n: 'en', t: {} }, PXC_L = null;
@@ -95,7 +97,7 @@ const PXC_A11Y = (card, o) => {
   new MutationObserver(run).observe(root, { childList: true });  new MutationObserver(ltr).observe(root, { childList: true, subtree: true }); run();
 };
 class PrusaXlCard extends HTMLElement {
-  setConfig(c) { if (!c || !c.prefix) throw new Error(PXC_I18N.en.prefix); this._c = c; this._sig = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); PXC_A11Y(this, { keys: '.sp[data-t]', toggles: '.pm, .pki', label: '.pws, .pwl, .pkh', groups: '.pws, .pkl', alert: '.pke' }); }
+  setConfig(c) { if (!c || !c.prefix) throw new Error(PXC_I18N.en.prefix); this._c = c; this._sig = null; this._bk = undefined; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); PXC_A11Y(this, { keys: '.sp[data-t]', toggles: '.pm, .pki', label: '.pws, .pwl, .pkh', groups: '.pws, .pkl', alert: '.pke' }); }
   static getStubConfig(h) { const s = Object.keys((h && h.states) || {}).find((i) => /^sensor\.[a-z0-9_]+$/.test(i) && h.states[i].attributes && Array.isArray(h.states[i].attributes.options) && h.states[i].attributes.options.includes('printing')); return { prefix: s ? s.slice(7) : 'prusa_xl' }; }
   static getConfigForm() {
     const T = PXC_UI(PXC_FORM);
@@ -106,6 +108,9 @@ class PrusaXlCard extends HTMLElement {
         { name: 'view', selector: { select: { mode: 'dropdown', options: [{ value: 'log', label: T.log }] } } },
         { name: '', type: 'grid', schema: [{ name: 'tools', selector: { number: { mode: 'box', min: 1, max: 5 } } }, { name: 'low', selector: { number: { mode: 'box', min: 0, max: 5000, unit_of_measurement: 'g' } } }] },
         { name: 'show_log', default: true, selector: { boolean: {} } },
+        { name: 'log_max', selector: { number: { mode: 'box', min: 1, max: 500 } } },
+        { name: 'prices', selector: { boolean: {} } },
+        { name: 'lock_days', selector: { number: { mode: 'box', min: 0, max: 3650 } } },
         { name: 'spoolman', default: true, selector: { boolean: {} } },
         { name: 'spool_location', selector: { text: {} } },
         { name: 'storage_location', selector: { text: {} } },
@@ -181,8 +186,86 @@ class PrusaXlCard extends HTMLElement {
     this._render(ids);
   }
 
+  /* Print log in a to-do list (optional, entities.book): one item per print, details as JSON in the description. */
+  async _loadBook(ids) {
+    if (this._bookBusy) return; this._bookBusy = true;
+    try {
+      const r = await this._hass.callWS({ type: 'todo/item/list', entity_id: ids.book });
+      this._book = (r && r.items ? r.items : []).map((it) => { let j; try { j = JSON.parse(it.description || '{}'); } catch (x) { j = null; } if (!j || typeof j !== 'object') j = {}; j.sp = (Array.isArray(j.sp) ? j.sp : []).filter((x) => Array.isArray(x) && Number.isInteger(Number(x[0])) && isFinite(Number(x[1]))).map((x) => [Number(x[0]), Number(x[1]), Number(x[2]) || 0]); return { uid: it.uid, n: it.summary, j, s: Number.isInteger(Number(j.s)) ? Number(j.s) : 0 }; }).sort((a, b) => b.s - a.s);
+    } catch (x) { this._book = null; }
+    this._bookBusy = false; this._sig = null; this._render(ids);
+  }
+
+  async _savePrice(ids, e, val) {
+    const T = this._t(), v = String(val == null ? '' : val).trim(), p = v === '' ? null : this._num(v);
+    if (p != null && (isNaN(p) || p < 0)) { this._ped = { uid: e.uid, val: v, err: T.errPrice }; this._render(ids); return; }
+    const j = Object.assign({}, e.j, { p: p == null ? null : Math.round(p * 100) / 100 });
+    try { await this._hass.callService('todo', 'update_item', { entity_id: ids.book, item: e.uid, description: JSON.stringify(j) }); e.j = j; this._ped = null; } catch (x) { this._ped = { uid: e.uid, val: v, err: T.saveFail + ((x && x.message) || x) }; }
+    this._render(ids);
+  }
+
+  /* Used amount of a print, entered by hand per spool and, if wanted, subtracted in Spoolman.
+     `sp` of an entry counts as already booked: a change only books the difference. */
+  _gedRows(e) {
+    const SPL = this._spools(), old = {}, rows = [];
+    (Array.isArray(e.j.sp) ? e.j.sp : []).forEach((x) => { old[String(x[0])] = Number(x[1]) || 0; });
+    SPL.forEach((s, i) => { if (s) rows.push({ sid: String(s.sid), t: 'T' + (i + 1), name: s.name, col: s.col, ppg: s.ppg, rem: s.rem }); });
+    Object.keys(old).forEach((sid) => { if (rows.some((r) => r.sid === sid)) return; const st = this._hass.states['sensor.spoolman_spool_' + sid], a = st ? st.attributes || {} : {}, iw = Number(a.initial_weight) || Number(a.filament_weight) || 1000; rows.push({ sid, t: '', name: a.filament_name || '#' + sid, col: /^[0-9a-f]{6}/i.test(a.filament_color_hex || '') ? '#' + a.filament_color_hex.slice(0, 6) : '#b0b0b0', ppg: Number(a.price) > 0 ? Number(a.price) / iw : null, rem: st ? parseFloat(st.state) : NaN }); });
+    return { rows, old };
+  }
+
+  _gedHtml(e, esc) {
+    const G = this._ged, T = this._t(), rows = this._gedRows(e).rows;
+    if (G.busy) return `<div class="ge"><div class="pkm">${esc(G.msg)}</div></div>`;
+    return `<div class="ge">${G.err ? `<div class="pke">${esc(G.err)}</div>` : ''}${rows.length ? rows.map((r) => `<div class="gr"><span class="dot" style="background:${r.col}"></span><span class="sn">${r.t ? '<b>' + r.t + '</b> ' : ''}${esc(r.name)}</span><input class="pin gi" data-sid="${esc(r.sid)}" aria-label="${esc(r.name)} (g)" type="text" inputmode="decimal" autocomplete="off" value="${esc(G.vals[r.sid] != null ? G.vals[r.sid] : '')}" placeholder="0"><span>g</span></div>`).join('') : '<div class="pkm">${esc(T.empty_head)}</div>'}<label class="gk"><input type="checkbox" class="gc"${G.deduct ? ' checked' : ''}> ${esc(T.also)}</label><div class="pka"><span class="fx"></span><button data-gx="1">${esc(T.close)}</button><button class="bt pr" data-gs="${esc(e.uid)}">${esc(T.save)}</button></div></div>`;
+  }
+
+  async _saveUse(ids, e) {
+    const G = this._ged, h = this._hass, T = this._t(); if (!G || G.busy) return;
+    const { rows, old } = this._gedRows(e), target = {}, ops = [];
+    for (const r of rows) {
+      const raw = String(G.vals[r.sid] == null ? '' : G.vals[r.sid]).trim(), g = raw === '' ? 0 : this._num(raw);
+      if (isNaN(g) || g < 0) { G.err = r.name + ': ' + T.errUse; this._render(ids); return; }
+      const g1 = Math.round(g * 10) / 10, d = Math.round((g1 - (old[r.sid] || 0)) * 10) / 10;
+      target[r.sid] = g1;
+      if (G.deduct && d !== 0) { if (d > 0 && !isNaN(r.rem) && d > r.rem + 0.05) { G.err = r.name + ': ' + T.errBig(Math.round(r.rem)); this._render(ids); return; } ops.push([r, d]); }
+    }
+    const booked = {}; rows.forEach((r) => { booked[r.sid] = ops.some((o) => o[0].sid === r.sid) ? old[r.sid] || 0 : target[r.sid]; });
+    const save = async () => { const sp = rows.filter((r) => booked[r.sid] > 0).map((r) => [Number(r.sid), booked[r.sid], r.ppg ? Math.round(booked[r.sid] * r.ppg * 100) / 100 : 0]), j = Object.assign({}, e.j, { sp, k: Math.round(sp.reduce((a, x) => a + x[2], 0) * 100) / 100 }); await h.callService('todo', 'update_item', { entity_id: ids.book, item: e.uid, description: JSON.stringify(j) }); e.j = j; };
+    G.busy = true; G.err = ''; G.msg = T.savingShort; this._render(ids);
+    try {
+      for (const [r, d] of ops) {
+        G.msg = `${r.name}: ${d > 0 ? '−' : '+'}${Math.abs(d).toLocaleString(PXC_F.n)} g …`; this._render(ids);
+        if (d > 0) await h.callService('spoolman', 'use_spool_filament', { id: Number(r.sid), use_weight: d });
+        else await h.callService('spoolman', 'patch_spool', { id: Number(r.sid), remaining_weight: Math.round((r.rem - d) * 100) / 100 });
+        booked[r.sid] = target[r.sid];
+      }
+      await save(); this._ged = null;
+    } catch (x) { try { await save(); } catch (y) { /* the entry stays as it was */ } G.busy = false; G.err = T.saveFail + ((x && x.message) || x); }
+    this._render(ids);
+  }
+
+  _bindBook(ids) {
+    const R = this.shadowRoot, find = (u) => (this._book || []).find((x) => x.uid === u);
+    R.querySelectorAll('.bp').forEach((b) => b.addEventListener('click', () => { const e = find(b.dataset.p); if (!e) return; this._ped = { uid: e.uid, val: e.j.p != null ? this._fmtIn(e.j.p) : '', err: '' }; this._render(ids); const i = this.shadowRoot.querySelector('.bpi'); if (i && i.focus) i.focus(); }));
+    const bpi = R.querySelector('.bpi');
+    if (bpi) { bpi.addEventListener('input', () => { if (this._ped) this._ped.val = bpi.value; }); bpi.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { const e = this._ped && find(this._ped.uid); if (e) this._savePrice(ids, e, bpi.value); } else if (ev.key === 'Escape') { this._ped = null; this._render(ids); } }); }
+    R.querySelectorAll('[data-ps]').forEach((b) => b.addEventListener('click', () => { const e = find(b.dataset.ps); if (e && bpi) this._savePrice(ids, e, bpi.value); }));
+    R.querySelectorAll('[data-pc]').forEach((b) => b.addEventListener('click', () => { this._ped = null; this._render(ids); }));
+    R.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => { const e = find(b.dataset.g); if (!e) return; const old = this._gedRows(e).old, vals = {}; Object.keys(old).forEach((k) => { vals[k] = this._fmtIn(old[k]); }); this._ped = null; this._ged = { uid: e.uid, vals, deduct: true, err: '' }; this._render(ids); const i = this.shadowRoot.querySelector('.gi'); if (i && i.focus) i.focus(); }));
+    R.querySelectorAll('.gi').forEach((i) => { i.addEventListener('input', () => { if (this._ged) this._ged.vals[i.dataset.sid] = i.value; }); i.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { this._ged = null; this._render(ids); } }); });
+    const gc = R.querySelector('.gc'); if (gc) gc.addEventListener('change', () => { if (this._ged) this._ged.deduct = gc.checked; });
+    R.querySelectorAll('[data-sa]').forEach((b) => b.addEventListener('click', () => { this._showAll = !this._showAll; this._render(ids); }));
+    R.querySelectorAll('[data-gx]').forEach((b) => b.addEventListener('click', () => { this._ged = null; this._render(ids); }));
+    R.querySelectorAll('[data-gs]').forEach((b) => b.addEventListener('click', () => { const e = find(b.dataset.gs); if (e) this._saveUse(ids, e); }));
+  }
+
   set hass(h) { PXC_SYNC(h);
     this._hass = h;
+    const bi = (this._c.entities || {}).book, bs = bi && h.states[bi], bk = bs ? bs.state + '|' + bs.last_updated : '';
+    if (bk !== this._bk) { this._bk = bk; if (bs) this._loadBook(this._ids()); else this._book = null; }
+    // The number of open items stays the same when an entry is only changed: look again after the state of the printer changed.
+    const ps = (h.states[this._ids().state] || {}).state; if (bs && this._ps !== undefined && ps !== this._ps) { clearTimeout(this._pt1); clearTimeout(this._pt2); this._pt1 = setTimeout(() => this._loadBook(this._ids()), 8000); this._pt2 = setTimeout(() => this._loadBook(this._ids()), 40000); } this._ps = ps;
     const ids = this._ids(), sig = PXC_LANG(h) + Object.values(ids).map((i) => (h.states[i] ? h.states[i].state : '-')).join('|') + '#' + (h.states[ids.camera] ? h.states[ids.camera].attributes.entity_picture : '') + '#' + this._spools().map((x) => (x ? x.rem + x.col + x.name : '')).join('|') + '#' + this._all().map((x) => x.id + x.rem + x.loc + x.tool).join('|');
     const ae = this.shadowRoot && this.shadowRoot.activeElement;
     if (sig !== this._sig && !(ae && ae.classList && ae.classList.contains('pin'))) { this._sig = sig; this._render(ids); }
@@ -231,13 +314,24 @@ ${off ? '<text x="150" y="154" text-anchor="middle" font-size="12" font-family="
     const eta = dn && (printing || paused) ? T.eta(dn.toDateString() === now.toDateString() ? '' : dn.toLocaleDateString(L, { weekday: 'short' }), dn.toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit', ...PXC_F.t }), dn > now ? `${Math.floor((dn - now) / 36e5) ? Math.floor((dn - now) / 36e5) + ' h ' : ''}${Math.round(((dn - now) % 36e5) / 6e4)} min` : '') : '';
     const btn = (k, label, cls) => (S(k) && S(k).state !== 'unavailable' ? `<button class="bt ${cls || ''}" data-k="${k}">${label}</button>` : '');
     const acts = printing ? btn('pause', T.pause) + btn('cancel', T.cancel, 'dg') : paused ? btn('resume', T.resume, 'pr') + btn('cancel', T.cancel, 'dg') : '';
-    const D = (m) => (m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : '') : m + ' min').trim(), num = (k) => (ok(S(k)) && !isNaN(Number(S(k).state)) ? Number(S(k).state) : 0);
+    const D = (m) => '\u2066' + (m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : '') : m + ' min').trim() + '\u2069', num = (k) => (ok(S(k)) && !isNaN(Number(S(k).state)) ? Number(S(k).state) : 0);
     const nOk = num('n_ok'), nBad = num('n_bad'), mins = Math.round(num('mins'));
     const log = (ok(S('log')) ? S('log').state.split('¦') : []).map((e) => e.split('~')).filter((e) => e.length >= 4).map((e) => ({ k: /^\d+$/.test(e[0]) ? e[0] : '', t: new Date(Number(e[0]) * 6e4), d: Number(e[1]), ok: e[2] === '1', n: e.slice(3).join('~') }));
     const longest = log.filter((e) => e.ok).sort((a, b) => b.d - a.d)[0];
     const st0 = ok(S('start')) && !isNaN(new Date(S('start').state)) && (printing || paused) ? new Date(S('start').state) : null;
     const tp = c.thumbnails === false ? '' : c.thumbnails || '/local/druckbuch';
-    const stats = S('n_ok') && c.show_log !== false ? `<div class="st"><div class="sh">${T.log}</div>${st0 ? `<div class="su">${esc(T.running(st0.toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit', ...PXC_F.t }), D(Math.max(0, Math.round((now - st0) / 6e4)))))}</div>` : ''}${nOk + nBad ? `<div class="kp"><div><b>${nOk}</b><span>${T.ok}</span></div><div><b>${nBad}</b><span>${T.bad}</span></div><div><b>${D(mins)}</b><span>${T.time}</span></div><div><b>${nOk ? D(Math.round(mins / nOk)) : '–'}</b><span>${T.avg}</span></div></div>${log.map((e) => `<div class="lg">${tp ? (e.k ? `<img class="lt" src="${esc(tp)}/${e.k}.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="lt"></span>') : ''}<span class="${e.ok ? 'y' : 'n'}" role="img" aria-label="${e.ok ? T.ok : T.bad}">${e.ok ? '✓' : '✕'}</span><span class="ln">${esc(e.n)}</span><i>${e.t.toLocaleDateString(L, { day: 'numeric', month: 'short' })} · ${D(e.d)}</i></div>`).join('')}${longest && log.length > 1 ? `<div class="su">${esc(T.longest(log.length, longest.n, D(longest.d)))}</div>` : ''}` : `<div class="su">${T.empty}</div>`}</div>` : '';
+    const BK = this._book && this._book.length ? this._book : null, LIM0 = Math.max(1, Number(c.log_max) || (c.view === 'log' ? 50 : 5)), lim = this._showAll ? Infinity : LIM0, PE = this._ped, GE = this._ged, PR = c.prices === true, ST = c.lock_days != null && !isNaN(Number(c.lock_days)) ? Number(c.lock_days) : 7, LOCK = ST > 0 ? ST * 1440 : Infinity;
+    const gr = (v) => (Math.round(v * 10) / 10).toLocaleString(PXC_F.n) + ' g', thumb = (k) => (tp ? (k ? `<img class="lt" src="${esc(tp)}/${k}.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="lt"></span>') : '');
+    const spc = (sid) => { const s = h.states['sensor.spoolman_spool_' + sid], a = s ? s.attributes || {} : {}; return { col: /^[0-9a-f]{6}/i.test(a.filament_color_hex || '') ? '#' + a.filament_color_hex.slice(0, 6) : '#b0b0b0', name: a.filament_name || a.friendly_name || '#' + sid }; };
+    const bookRows = !BK ? '' : BK.slice(0, lim).map((e) => {
+      const j = e.j, sp = j.sp, k = Number(j.k) || 0, p = j.p == null || isNaN(Number(j.p)) ? null : Number(j.p), ed = PE && PE.uid === e.uid, ge = GE && GE.uid === e.uid, lb = j.run ? T.runs : j.ok ? T.ok : T.bad;
+      const use = ge || j.run || (e.s && Date.now() / 6e4 - e.s > LOCK) ? '' : `<button class="bg" data-g="${esc(e.uid)}">${sp.length ? '✎' : '+'} ${esc(T.used)}</button>`, price = ed || !PR ? '' : `<button class="bg bp" data-p="${esc(e.uid)}">${p != null ? '✎ ' + esc(T.onePrice) + ' ' + esc(this._money(p)) : '+ ' + esc(T.onePrice)}</button>`;
+      return `<div class="bk"><div class="lg">${thumb(e.s)}<span class="${j.run ? 'rn' : j.ok ? 'y' : 'n'}" role="img" aria-label="${esc(lb)}">${j.run ? '⏳' : j.ok ? '✓' : '✕'}</span><span class="ln">${esc(e.n)}</span><i>${e.s ? new Date(e.s * 6e4).toLocaleDateString(L, { day: 'numeric', month: 'short' }) + ' · ' : ''}${j.run ? esc(T.runs) : D(Math.round(Number(j.d)) || 0)}</i></div>
+<div class="bm">${j.run && sp.length ? `<span class="bs">${esc(T.planned)}</span>` : ''}${sp.map((x) => { const q = spc(x[0]); return `<span class="bs" title="${esc(q.name)}"><span class="dot" style="background:${q.col}"></span>${gr(x[1])}</span>`; }).join('')}${PR && k > 0 ? `<span class="bs">${esc(T.material)} ${esc(this._money(k))}</span>` : ''}<span class="fx"></span>${use}${price}</div>${ed ? `<div class="pwr be">${PE.err ? `<span class="pke">${esc(PE.err)}</span>` : ''}<span class="pwl">${esc(T.onePrice)}</span><input class="pin bpi" type="text" inputmode="decimal" autocomplete="off" value="${esc(PE.val)}" placeholder="${esc(T.pricePh)}"><span>${esc(c.currency || '€')}</span><button class="bt pr" data-ps="${esc(e.uid)}">${esc(T.save)}</button><button data-pc="1">${esc(T.close)}</button></div>` : ''}${ge ? this._gedHtml(e, esc) : ''}</div>`;
+    }).join('');
+    const sum = (fn) => BK.reduce((a, e) => a + (Number(fn(e.j)) || 0), 0);
+    const bookSum = !BK ? '' : `${BK.length > LIM0 ? `<button class="bg sa" data-sa="1">${esc(this._showAll ? T.showLess : T.showAll.replace('{0}', BK.length))}</button>` : ''}<div class="su">${esc(T.filament)} ${gr(sum((j) => j.sp.reduce((b, x) => b + x[1], 0)))}${PR ? ` · ${esc(T.material)} ${esc(this._money(sum((j) => j.k)))}${BK.some((e) => e.j.p != null) ? ` · ${esc(T.onePrice)} ${esc(this._money(sum((j) => j.p)))}` : ''}` : ''}</div>`;
+    const stats = (S('n_ok') || BK) && c.show_log !== false ? `<div class="st"><div class="sh">${T.log}</div>${st0 ? `<div class="su">${esc(T.running(st0.toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit', ...PXC_F.t }), D(Math.max(0, Math.round((now - st0) / 6e4)))))}</div>` : ''}${nOk + nBad ? `<div class="kp"><div><b>${nOk}</b><span>${T.ok}</span></div><div><b>${nBad}</b><span>${T.bad}</span></div><div><b>${D(mins)}</b><span>${T.time}</span></div><div><b>${nOk ? D(Math.round(mins / nOk)) : '–'}</b><span>${T.avg}</span></div></div>${BK ? '' : log.map((e) => `<div class="lg">${thumb(e.k)}<span class="${e.ok ? 'y' : 'n'}" role="img" aria-label="${e.ok ? T.ok : T.bad}">${e.ok ? '✓' : '✕'}</span><span class="ln">${esc(e.n)}</span><i>${e.t.toLocaleDateString(L, { day: 'numeric', month: 'short' })} · ${D(e.d)}</i></div>`).join('')}${!BK && longest && log.length > 1 ? `<div class="su">${esc(T.longest(log.length, longest.n, D(longest.d)))}</div>` : ''}` : BK ? '' : `<div class="su">${T.empty}</div>`}${bookRows}${bookSum}</div>` : '';
     const CSS = `<style>
 ha-card{display:block;padding:14px;overflow:hidden}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}.tt{font-size:20px}
@@ -261,8 +355,10 @@ button{font:inherit;border:none;cursor:pointer;border-radius:99px;padding:7px 14
 .pki small{color:var(--secondary-text-color,#666);font-size:11px}.pki i{font-style:normal;font-size:12px;color:var(--secondary-text-color,#666);white-space:nowrap}
 .pw{margin-bottom:10px}.pws{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pm.on{background:#fa6831;background:color-mix(in srgb,#fa6831 70%,#000);color:#fff;font-weight:700}.pwr{display:flex;align-items:center;gap:8px}.pin{font:inherit;width:110px;min-height:36px;box-sizing:border-box;border-radius:8px;border:1px solid rgba(127,127,127,.4);padding:6px 10px;background:var(--card-background-color,#fff);color:var(--primary-text-color,#222)}.pwl{font-size:12.5px;min-width:96px}.pwr+.pwi+.pwr{margin-top:6px}.pwi{font-size:12px;color:var(--secondary-text-color,#666);margin-top:4px;min-height:15px}
 .pka{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.fx{flex:1}
+.bk{padding:2px 0 6px;border-bottom:1px solid rgba(127,127,127,.12)}.bk:last-of-type{border-bottom:none}.bm{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-inline-start:${c.view === 'log' ? 76 : 64}px;font-size:12px}.bs{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;background:rgba(127,127,127,.12);white-space:nowrap}.bs .dot{width:10px;height:10px}.bp{padding:4px 10px;font-size:12px}.be{margin-block:6px 0;margin-inline:${c.view === 'log' ? 76 : 64}px 0;flex-wrap:wrap}.be .pke{width:100%;margin:0}
+.bg{padding:4px 10px;font-size:12px}.rn{color:#c2410c;color:color-mix(in srgb,#c2410c 50%,var(--primary-text-color,#212121));font-weight:700}.sa{display:block;margin:8px auto 2px}.ge{margin-block:6px 4px;margin-inline:${c.view === 'log' ? 76 : 64}px 0;border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:8px 10px;background:rgba(127,127,127,.06)}.gr{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12.5px}.gr .pin{width:90px}.gk{display:flex;gap:6px;align-items:center;font-size:12.5px;margin-top:6px}
 ${c.view === 'log' ? '.st{margin-top:6px;border-top:none;padding-top:0}' : ''}</style>`;
-    if (c.view === 'log') { this.shadowRoot.innerHTML = `${CSS}<ha-card><div class="hd"><div class="tt">${esc(c.title || T.log)}</div></div>${stats.replace(`<div class="sh">${T.log}</div>`, '')}</ha-card>`; return; }
+    if (c.view === 'log') { this.shadowRoot.innerHTML = `${CSS}<ha-card><div class="hd"><div class="tt">${esc(c.title || T.log)}</div></div>${stats.replace(`<div class="sh">${T.log}</div>`, '')}</ha-card>`; this._bindBook(ids); return; }
     this.shadowRoot.innerHTML = `${CSS}<ha-card><div class="hd"><div class="tt">${esc(c.title || 'Prusa XL')}</div><span class="pl ${lvl}">${LBL[sv] || esc(sv)}</span></div>
 ${pic}${spl}
 ${job && pr != null ? `<div class="pb" role="progressbar" aria-label="${esc(file || T.st.printing)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pr)}"><div class="pf" style="width:${pr}%"></div></div>` : ''}
@@ -270,12 +366,13 @@ ${file && job ? `<div class="fn">${esc(file)}</div>` : ''}${eta ? `<div class="s
 ${!off && (mat || sp) ? `<div class="cps">${mat ? `<span class="cp">🧵 ${esc(mat)}</span>` : ''}${sp && printing ? `<span class="cp">⚡ ${esc(sp)} % ${T.speed}</span>` : ''}</div>` : ''}
 ${off ? `<div class="no">${T.offText}</div>` : ''}
 ${acts ? `<div class="ac">${acts}</div>` : ''}${c.show_log === false ? '' : stats}</ha-card>`;
+    this._bindBook(ids);
     const R = this.shadowRoot;
     R.querySelector('.pic').addEventListener('click', () => this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: ids.state }, bubbles: true, composed: true })));
     R.querySelectorAll('.sp[data-t]').forEach((e) => e.addEventListener('click', () => { if (this._pick && this._pick.busy) return; const t = Number(e.dataset.t); this._pick = this._pick && this._pick.tool === t ? null : { tool: t }; this._render(ids); }));
     R.querySelectorAll('.pki').forEach((b) => b.addEventListener('click', () => this._assign(this._pick.tool, this._all().find((p) => p.id === b.dataset.s))));
-    R.querySelectorAll('.pka button').forEach((b) => b.addEventListener('click', () => { const a = b.dataset.a, t = this._pick.tool; if (a === 'clear') { this._assign(t, null); return; } if (a === 'info' && SPL[t - 1]) this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: SPL[t - 1].id }, bubbles: true, composed: true })); this._pick = null; this._render(ids); }));
-    const pin = R.querySelector('.pin:not(.pp)'), pwi = R.querySelector('.pwi'), ppin = R.querySelector('.pp'), pph = R.querySelector('.pph');
+    R.querySelectorAll('.pka button[data-a]').forEach((b) => b.addEventListener('click', () => { const a = b.dataset.a, t = this._pick.tool; if (a === 'clear') { this._assign(t, null); return; } if (a === 'info' && SPL[t - 1]) this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: SPL[t - 1].id }, bubbles: true, composed: true })); this._pick = null; this._render(ids); }));
+    const pin = R.querySelector('.pin:not(.pp):not(.gi):not(.bpi)'), pwi = R.querySelector('.pwi'), ppin = R.querySelector('.pp'), pph = R.querySelector('.pph');
     const hint = () => { if (!pwi || !this._pick) return; const sp0 = SPL[this._pick.tool - 1], pv = this._pick.price == null ? NaN : this._num(this._pick.price), sp = sp0 && pv > 0 ? Object.assign({}, sp0, { ppg: pv / sp0.iw }) : sp0 && this._pick.price != null && String(this._pick.price).trim() !== '' ? Object.assign({}, sp0, { ppg: null }) : sp0, v = this._num(this._pick.val);
       if (pph) pph.textContent = sp && sp.ppg ? this._money(sp.ppg * 1000) + ' ' + T.perKg + ' · ' + T.worth + ' ' + this._money(sp.rem * sp.ppg) : T.noPrice; pwi.textContent = !sp ? '' : this._pick.mode === 'rem' ? T.before + Math.round(sp.rem) + ' g' : isNaN(v) ? T.remNow + Math.round(sp.rem) + ' g' : T.remAfter + (Math.round((sp.rem - v) * 10) / 10).toLocaleString(PXC_F.n) + ' g' + (sp.ppg && v > 0 ? ' · ' + T.cost + ' ' + this._money(v * sp.ppg) : ''); };
     hint();

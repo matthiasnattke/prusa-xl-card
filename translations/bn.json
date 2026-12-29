@@ -29,6 +29,10 @@
   "Prints done": "শেষ হওয়া প্রিন্ট",
   "Prints cancelled": "বাতিল হওয়া প্রিন্ট",
   "Print time": "প্রিন্টের সময়",
+  "Print log as a to-do list": "করণীয় তালিকা হিসেবে প্রিন্ট লগ",
+  "Rows in the print log": "প্রিন্ট লগের সারি",
+  "Show cost and price per print": "প্রতি প্রিন্টের খরচ ও দাম দেখান",
+  "Days in which the used amount can be changed (0 = always)": "যত দিন ব্যবহৃত পরিমাণ বদলানো যায় (0 = সব সময়)",
   "Off": "বন্ধ",
   "ready": "প্রস্তুত",
   "busy": "ব্যস্ত",
@@ -62,5 +66,11 @@
   "Remaining value": "বাকি মূল্য",
   "No price, no cost estimate": "দাম ছাড়া খরচের হিসাব নেই",
   "Remaining": "বাকি",
-  "Remaining after": "বাকি থাকবে"
+  "Remaining after": "বাকি থাকবে",
+  "Used amount": "ব্যবহৃত পরিমাণ",
+  "Price": "দাম",
+  "planned": "পরিকল্পিত",
+  "Also subtract in Spoolman": "Spoolman-এও বাদ দিন",
+  "Show all {0} prints": "সব {0}টি প্রিন্ট দেখান",
+  "Show less": "কম দেখান"
 }

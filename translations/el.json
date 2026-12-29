@@ -29,6 +29,10 @@
   "Prints done": "Ολοκληρωμένες εκτυπώσεις",
   "Prints cancelled": "Ακυρωμένες εκτυπώσεις",
   "Print time": "Χρόνος εκτύπωσης",
+  "Print log as a to-do list": "Ημερολόγιο εκτυπώσεων ως λίστα εργασιών",
+  "Rows in the print log": "Γραμμές στο ημερολόγιο εκτυπώσεων",
+  "Show cost and price per print": "Εμφάνιση κόστους και τιμής ανά εκτύπωση",
+  "Days in which the used amount can be changed (0 = always)": "Ημέρες στις οποίες μπορεί να αλλάξει η χρησιμοποιημένη ποσότητα (0 = πάντα)",
   "Off": "Ανενεργό",
   "ready": "έτοιμος",
   "busy": "απασχολημένος",
@@ -62,5 +66,11 @@
   "Remaining value": "Υπόλοιπη αξία",
   "No price, no cost estimate": "Χωρίς τιμή δεν γίνεται εκτίμηση κόστους",
   "Remaining": "Απομένει",
-  "Remaining after": "Θα απομείνει"
+  "Remaining after": "Θα απομείνει",
+  "Used amount": "Χρησιμοποιημένη ποσότητα",
+  "Price": "Τιμή",
+  "planned": "προγραμματισμένο",
+  "Also subtract in Spoolman": "Αφαίρεση και στο Spoolman",
+  "Show all {0} prints": "Εμφάνιση και των {0} εκτυπώσεων",
+  "Show less": "Εμφάνιση λιγότερων"
 }

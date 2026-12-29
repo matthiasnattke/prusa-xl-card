@@ -29,6 +29,10 @@
   "Prints done": "已完成的打印",
   "Prints cancelled": "已取消的打印",
   "Print time": "打印时间",
+  "Print log as a to-do list": "以待办清单形式保存的打印日志",
+  "Rows in the print log": "打印日志行数",
+  "Show cost and price per print": "显示每次打印的费用和价格",
+  "Days in which the used amount can be changed (0 = always)": "可更改已用量的天数（0 = 始终）",
   "Off": "关闭",
   "ready": "就绪",
   "busy": "忙碌",
@@ -62,5 +66,11 @@
   "Remaining value": "剩余价值",
   "No price, no cost estimate": "没有价格，无法估算费用",
   "Remaining": "剩余",
-  "Remaining after": "之后剩余"
+  "Remaining after": "之后剩余",
+  "Used amount": "已用量",
+  "Price": "价格",
+  "planned": "计划",
+  "Also subtract in Spoolman": "同时在 Spoolman 中扣除",
+  "Show all {0} prints": "显示全部 {0} 次打印",
+  "Show less": "收起"
 }

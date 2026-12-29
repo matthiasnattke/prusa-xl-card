@@ -29,6 +29,10 @@
   "Prints done": "Завершений друк",
   "Prints cancelled": "Скасований друк",
   "Print time": "Час друку",
+  "Print log as a to-do list": "Журнал друку як список справ",
+  "Rows in the print log": "Рядків у журналі друку",
+  "Show cost and price per print": "Показувати витрати й ціну кожного друку",
+  "Days in which the used amount can be changed (0 = always)": "Скільки днів можна змінювати витрачену кількість (0 = завжди)",
   "Off": "Вимк.",
   "ready": "готовий",
   "busy": "зайнятий",
@@ -62,5 +66,11 @@
   "Remaining value": "Залишкова вартість",
   "No price, no cost estimate": "Без ціни витрати не обчислюються",
   "Remaining": "Залишається",
-  "Remaining after": "Залишиться"
+  "Remaining after": "Залишиться",
+  "Used amount": "Витрачено",
+  "Price": "Ціна",
+  "planned": "заплановано",
+  "Also subtract in Spoolman": "Відняти і в Spoolman",
+  "Show all {0} prints": "Показати всі друки ({0})",
+  "Show less": "Показати менше"
 }

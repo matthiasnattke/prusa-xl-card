@@ -29,6 +29,10 @@
   "Prints done": "Printime të përfunduara",
   "Prints cancelled": "Printime të anuluara",
   "Print time": "Koha e printimit",
+  "Print log as a to-do list": "Ditari i printimit si listë detyrash",
+  "Rows in the print log": "Rreshtat në ditarin e printimit",
+  "Show cost and price per print": "Shfaq koston dhe çmimin për printim",
+  "Days in which the used amount can be changed (0 = always)": "Ditët kur sasia e përdorur mund të ndryshohet (0 = gjithmonë)",
   "Off": "Fikur",
   "ready": "gati",
   "busy": "i zënë",
@@ -62,5 +66,11 @@
   "Remaining value": "Vlera e mbetur",
   "No price, no cost estimate": "Pa çmim nuk ka vlerësim të kostos",
   "Remaining": "Mbetet",
-  "Remaining after": "Do të mbetet"
+  "Remaining after": "Do të mbetet",
+  "Used amount": "Sasia e përdorur",
+  "Price": "Çmimi",
+  "planned": "e planifikuar",
+  "Also subtract in Spoolman": "Zbrit edhe në Spoolman",
+  "Show all {0} prints": "Shfaq të gjitha {0} printimet",
+  "Show less": "Shfaq më pak"
 }

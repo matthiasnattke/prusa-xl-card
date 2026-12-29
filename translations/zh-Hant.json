@@ -29,6 +29,10 @@
   "Prints done": "已完成的列印",
   "Prints cancelled": "已取消的列印",
   "Print time": "列印時間",
+  "Print log as a to-do list": "以待辦清單形式保存的列印日誌",
+  "Rows in the print log": "列印日誌行數",
+  "Show cost and price per print": "顯示每次列印的費用和價格",
+  "Days in which the used amount can be changed (0 = always)": "可更改已用量的天數（0 = 永遠）",
   "Off": "關閉",
   "ready": "就緒",
   "busy": "忙碌",
@@ -62,5 +66,11 @@
   "Remaining value": "剩餘價值",
   "No price, no cost estimate": "沒有價格，無法估算費用",
   "Remaining": "剩餘",
-  "Remaining after": "之後剩餘"
+  "Remaining after": "之後剩餘",
+  "Used amount": "已用量",
+  "Price": "價格",
+  "planned": "計畫",
+  "Also subtract in Spoolman": "同時在 Spoolman 中扣除",
+  "Show all {0} prints": "顯示全部 {0} 次列印",
+  "Show less": "收合"
 }

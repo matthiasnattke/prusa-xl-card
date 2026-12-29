@@ -29,6 +29,10 @@
   "Prints done": "Voltooide prints",
   "Prints cancelled": "Geannuleerde prints",
   "Print time": "Printtijd",
+  "Print log as a to-do list": "Printlogboek als takenlijst",
+  "Rows in the print log": "Rijen in het printlogboek",
+  "Show cost and price per print": "Kosten en prijs per print tonen",
+  "Days in which the used amount can be changed (0 = always)": "Dagen waarin de gebruikte hoeveelheid te wijzigen is (0 = altijd)",
   "Off": "Uit",
   "ready": "gereed",
   "busy": "bezig",
@@ -62,5 +66,11 @@
   "Remaining value": "Restwaarde",
   "No price, no cost estimate": "Zonder prijs geen kostenschatting",
   "Remaining": "Resteert",
-  "Remaining after": "Resteert daarna"
+  "Remaining after": "Resteert daarna",
+  "Used amount": "Gebruikte hoeveelheid",
+  "Price": "Prijs",
+  "planned": "gepland",
+  "Also subtract in Spoolman": "Ook in Spoolman aftrekken",
+  "Show all {0} prints": "Alle {0} prints tonen",
+  "Show less": "Minder tonen"
 }

@@ -29,6 +29,10 @@
   "Prints done": "Amaitutako inprimaketak",
   "Prints cancelled": "Bertan behera utzitakoak",
   "Print time": "Inprimatze-denbora",
+  "Print log as a to-do list": "Inprimatze-erregistroa zeregin-zerrenda gisa",
+  "Rows in the print log": "Inprimatze-erregistroko errenkadak",
+  "Show cost and price per print": "Erakutsi inprimatze bakoitzaren kostua eta prezioa",
+  "Days in which the used amount can be changed (0 = always)": "Erabilitako kopurua alda daitekeen egunak (0 = beti)",
   "Off": "Itzalita",
   "ready": "prest",
   "busy": "lanpetuta",
@@ -62,5 +66,11 @@
   "Remaining value": "Geratzen den balioa",
   "No price, no cost estimate": "Preziorik gabe ez dago kostuaren kalkulurik",
   "Remaining": "Geratzen da",
-  "Remaining after": "Geratuko dena"
+  "Remaining after": "Geratuko dena",
+  "Used amount": "Erabilitako kopurua",
+  "Price": "Prezioa",
+  "planned": "aurreikusita",
+  "Also subtract in Spoolman": "Kendu Spoolman aplikazioan ere",
+  "Show all {0} prints": "Erakutsi {0} inprimatzeak",
+  "Show less": "Erakutsi gutxiago"
 }

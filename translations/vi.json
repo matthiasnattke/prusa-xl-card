@@ -29,6 +29,10 @@
   "Prints done": "Bản in đã xong",
   "Prints cancelled": "Bản in đã hủy",
   "Print time": "Thời gian in",
+  "Print log as a to-do list": "Nhật ký in dưới dạng danh sách việc cần làm",
+  "Rows in the print log": "Số dòng trong nhật ký in",
+  "Show cost and price per print": "Hiện chi phí và giá của mỗi bản in",
+  "Days in which the used amount can be changed (0 = always)": "Số ngày có thể thay đổi lượng đã dùng (0 = luôn luôn)",
   "Off": "Tắt",
   "ready": "sẵn sàng",
   "busy": "đang bận",
@@ -62,5 +66,11 @@
   "Remaining value": "Giá trị còn lại",
   "No price, no cost estimate": "Không có giá thì không ước tính được chi phí",
   "Remaining": "Còn lại",
-  "Remaining after": "Sẽ còn lại"
+  "Remaining after": "Sẽ còn lại",
+  "Used amount": "Lượng đã dùng",
+  "Price": "Giá",
+  "planned": "dự kiến",
+  "Also subtract in Spoolman": "Trừ cả trong Spoolman",
+  "Show all {0} prints": "Hiện tất cả {0} bản in",
+  "Show less": "Hiện ít hơn"
 }

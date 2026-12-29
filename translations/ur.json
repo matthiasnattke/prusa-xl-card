@@ -29,6 +29,10 @@
   "Prints done": "مکمل پرنٹ",
   "Prints cancelled": "منسوخ پرنٹ",
   "Print time": "پرنٹ کا وقت",
+  "Print log as a to-do list": "کاموں کی فہرست کے طور پر پرنٹ لاگ",
+  "Rows in the print log": "پرنٹ لاگ کی قطاریں",
+  "Show cost and price per print": "ہر پرنٹ کی لاگت اور قیمت دکھائیں",
+  "Days in which the used amount can be changed (0 = always)": "جتنے دن استعمال شدہ مقدار بدلی جا سکتی ہے (0 = ہمیشہ)",
   "Off": "بند",
   "ready": "تیار",
   "busy": "مصروف",
@@ -62,5 +66,11 @@
   "Remaining value": "باقی مالیت",
   "No price, no cost estimate": "قیمت کے بغیر لاگت کا اندازہ نہیں",
   "Remaining": "باقی",
-  "Remaining after": "باقی رہے گا"
+  "Remaining after": "باقی رہے گا",
+  "Used amount": "استعمال شدہ مقدار",
+  "Price": "قیمت",
+  "planned": "منصوبہ بند",
+  "Also subtract in Spoolman": "Spoolman میں بھی گھٹائیں",
+  "Show all {0} prints": "تمام {0} پرنٹ دکھائیں",
+  "Show less": "کم دکھائیں"
 }

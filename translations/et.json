@@ -29,6 +29,10 @@
   "Prints done": "Lõpetatud printimised",
   "Prints cancelled": "Katkestatud printimised",
   "Print time": "Printimisaeg",
+  "Print log as a to-do list": "Prindilogi ülesannete loendina",
+  "Rows in the print log": "Read prindilogis",
+  "Show cost and price per print": "Näita iga prindi kulu ja hinda",
+  "Days in which the used amount can be changed (0 = always)": "Päevad, mil kasutatud kogust saab muuta (0 = alati)",
   "Off": "Väljas",
   "ready": "valmis",
   "busy": "hõivatud",
@@ -62,5 +66,11 @@
   "Remaining value": "Jääkväärtus",
   "No price, no cost estimate": "Ilma hinnata kulu ei arvutata",
   "Remaining": "Jääk",
-  "Remaining after": "Pärast jääb"
+  "Remaining after": "Pärast jääb",
+  "Used amount": "Kasutatud kogus",
+  "Price": "Hind",
+  "planned": "kavandatud",
+  "Also subtract in Spoolman": "Lahuta ka Spoolman rakenduses",
+  "Show all {0} prints": "Näita kõiki {0} printi",
+  "Show less": "Näita vähem"
 }

@@ -29,6 +29,10 @@
   "Prints done": "Valmistuneet tulosteet",
   "Prints cancelled": "Peruutetut tulosteet",
   "Print time": "Tulostusaika",
+  "Print log as a to-do list": "Tulostusloki tehtävälistana",
+  "Rows in the print log": "Tulostuslokin rivit",
+  "Show cost and price per print": "Näytä kustannus ja hinta tulostetta kohden",
+  "Days in which the used amount can be changed (0 = always)": "Päivät, joina käytettyä määrää voi muuttaa (0 = aina)",
   "Off": "Pois",
   "ready": "valmiina",
   "busy": "varattu",
@@ -62,5 +66,11 @@
   "Remaining value": "Jäljellä oleva arvo",
   "No price, no cost estimate": "Ilman hintaa ei kustannusarviota",
   "Remaining": "Jäljellä",
-  "Remaining after": "Jäljelle jää"
+  "Remaining after": "Jäljelle jää",
+  "Used amount": "Käytetty määrä",
+  "Price": "Hinta",
+  "planned": "suunniteltu",
+  "Also subtract in Spoolman": "Vähennä myös Spoolman-palvelussa",
+  "Show all {0} prints": "Näytä kaikki {0} tulostetta",
+  "Show less": "Näytä vähemmän"
 }

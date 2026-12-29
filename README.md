@@ -56,10 +56,13 @@ All common options can be set in the **visual editor**. Only `thumbnails: false`
 | `low` | `100` | A loaded spool below this many grams is shown in red |
 | `currency` | `EUR` | Currency for prices and costs |
 | `show_log` | `true` | `false` hides the print log |
+| `log_max` | `5`, view `log`: `50` | Rows in the print log; a button shows the rest (needs `entities.book`) |
+| `prices` | `false` | `true` shows the material cost and a price field for each print (needs `entities.book`) |
+| `lock_days` | `7` | Days after the start of a print in which its used amount can be changed, `0` = always |
 | `view` | – | `log` shows only the print log (e.g. as a second card next to the printer) |
 | `thumbnails` | `/local/druckbuch` | Folder with print thumbnails (see below); `false` hides them |
 | `wait_ms` | `1500` | Pause between taking the old spool off a head and loading the new one |
-| `entities` | – | Override single entities: `progress`, `file`, `done`, `start`, `speed`, `material`, `pause`, `resume`, `cancel`, `camera`, `n_ok`, `n_bad`, `mins`, `log` |
+| `entities` | – | Override single entities: `progress`, `file`, `done`, `start`, `speed`, `material`, `pause`, `resume`, `cancel`, `camera`, `n_ok`, `n_bad`, `mins`, `log`, `book` |
 
 ```yaml
 type: custom:prusa-xl-card
@@ -156,6 +159,36 @@ actions:
 
 With German PrusaLink names, use `sensor.prusa_xl_dateiname` and `camera.prusa_xl_vorschau` instead.
 
+### Unlimited print log with filament and prices
+
+The text helper only holds the last five prints. With a **to-do list** the log has no limit, and you can enter the used filament per print in the card and, if you like, subtract it in Spoolman right away.
+
+1. Create a *Local to-do* list (*Settings → Devices & services → Add integration*), e.g. `todo.print_log`.
+2. Add this action at the end of the `end` branch of the automation above:
+
+```yaml
+          - action: todo.add_item
+            target:
+              entity_id: todo.print_log
+            data:
+              item: "{{ file }}"
+              description: >-
+                {{ {'s': (state_attr('input_datetime.prusa_xl_job_start', 'timestamp') | float(0) / 60) | int, 'd': minutes, 'ok': 1 if good else 0, 'sp': []} | to_json }}
+```
+
+3. Tell the card about the list:
+
+```yaml
+type: custom:prusa-xl-card
+prefix: prusa_xl
+prices: true
+lock_days: 14
+entities:
+  book: todo.print_log
+```
+
+Each item keeps its details as JSON in the description: `s` start (minutes since 1970), `d` duration in minutes, `ok` 1 or 0, `sp` used spools as `[spool ID, grams, cost]`, `k` material cost, `p` price, `run` 1 while printing. Your own automations can fill these fields too.
+
 ## Finish sounds
 
 The [`sounds/`](sounds) folder has three short, self-made sounds (free to use): `1_dreiklang.mp3` (rising chime), `2_ding_dong.mp3` and `3_pling.mp3`. To play one on a speaker when a print is done:
@@ -171,7 +204,7 @@ data:
 
 ## Deutsch
 
-Die Karte zeigt deinen Prusa XL als Zeichnung: Werkzeugwechsler mit bis zu fünf Köpfen, das Filament je Kopf in seiner Farbe, das wachsende Druckteil, Fortschritt, Fertigzeit und die Tasten Pause, Fortsetzen und Abbrechen. Mit Spoolman tippst du einen Kopf an, um eine andere Spule einzulegen, den Verbrauch abzuziehen oder den Preis der Spule einzutragen. Die Karte schätzt dann die Kosten des Drucks. Das Druckbuch (optional, siehe oben) zählt fertige und abgebrochene Drucke und zeigt die letzten fünf Aufträge mit Vorschaubild. Deutsche PrusaLink-Entitätsnamen (`_fortschritt`, `_dateiname`, …) werden automatisch erkannt, die Oberfläche folgt der Spracheinstellung in Home Assistant.
+Die Karte zeigt deinen Prusa XL als Zeichnung: Werkzeugwechsler mit bis zu fünf Köpfen, das Filament je Kopf in seiner Farbe, das wachsende Druckteil, Fortschritt, Fertigzeit und die Tasten Pause, Fortsetzen und Abbrechen. Mit Spoolman tippst du einen Kopf an, um eine andere Spule einzulegen, den Verbrauch abzuziehen oder den Preis der Spule einzutragen. Die Karte schätzt dann die Kosten des Drucks. Das Druckbuch (optional, siehe oben) zählt fertige und abgebrochene Drucke und zeigt die letzten fünf Aufträge mit Vorschaubild. Mit einer To-do-Liste (`entities.book`) ist es unbegrenzt und nimmt auch Verbrauch und Preis je Druck auf. Deutsche PrusaLink-Entitätsnamen (`_fortschritt`, `_dateiname`, …) werden automatisch erkannt, die Oberfläche folgt der Spracheinstellung in Home Assistant.
 
 ## Accessibility and languages
 

@@ -29,6 +29,10 @@
   "Prints done": "Priontaí críochnaithe",
   "Prints cancelled": "Priontaí cealaithe",
   "Print time": "Am priontála",
+  "Print log as a to-do list": "Loga priontála mar liosta tascanna",
+  "Rows in the print log": "Sraitheanna sa loga priontála",
+  "Show cost and price per print": "Taispeáin costas agus praghas gach priontála",
+  "Days in which the used amount can be changed (0 = always)": "Laethanta inar féidir an méid a úsáideadh a athrú (0 = i gcónaí)",
   "Off": "As",
   "ready": "réidh",
   "busy": "gnóthach",
@@ -62,5 +66,11 @@
   "Remaining value": "Luach atá fágtha",
   "No price, no cost estimate": "Gan phraghas níl aon mheastachán costais",
   "Remaining": "Fágtha",
-  "Remaining after": "Fágfar"
+  "Remaining after": "Fágfar",
+  "Used amount": "Méid a úsáideadh",
+  "Price": "Praghas",
+  "planned": "beartaithe",
+  "Also subtract in Spoolman": "Bain in Spoolman freisin",
+  "Show all {0} prints": "Taispeáin gach priontáil ({0})",
+  "Show less": "Taispeáin níos lú"
 }

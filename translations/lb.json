@@ -29,6 +29,10 @@
   "Prints done": "Fäerdeg Dréck",
   "Prints cancelled": "Ofgebrachen Dréck",
   "Print time": "Drockzäit",
+  "Print log as a to-do list": "Drockjournal als To-do-Lëscht",
+  "Rows in the print log": "Zeilen am Drockjournal",
+  "Show cost and price per print": "Käschten a Präis pro Drock weisen",
+  "Days in which the used amount can be changed (0 = always)": "Deeg, an deenen déi verbraucht Menge geännert ka ginn (0 = ëmmer)",
   "Off": "Aus",
   "ready": "prett",
   "busy": "beschäftegt",
@@ -62,5 +66,11 @@
   "Remaining value": "Reschtwäert",
   "No price, no cost estimate": "Ouni Präis keng Käschteschätzung",
   "Remaining": "Bleift",
-  "Remaining after": "Bleift duerno"
+  "Remaining after": "Bleift duerno",
+  "Used amount": "Verbraucht Menge",
+  "Price": "Präis",
+  "planned": "geplangt",
+  "Also subtract in Spoolman": "Och a Spoolman ofzéien",
+  "Show all {0} prints": "All {0} Drocker weisen",
+  "Show less": "Manner weisen"
 }

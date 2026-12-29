@@ -29,6 +29,10 @@
   "Prints done": "Завършени печати",
   "Prints cancelled": "Отказани печати",
   "Print time": "Време за печат",
+  "Print log as a to-do list": "Дневник на печата като списък със задачи",
+  "Rows in the print log": "Редове в дневника на печата",
+  "Show cost and price per print": "Показване на разход и цена за всеки печат",
+  "Days in which the used amount can be changed (0 = always)": "Дни, в които използваното количество може да се променя (0 = винаги)",
   "Off": "Изключено",
   "ready": "готов",
   "busy": "зает",
@@ -62,5 +66,11 @@
   "Remaining value": "Оставаща стойност",
   "No price, no cost estimate": "Без цена няма оценка на разхода",
   "Remaining": "Остава",
-  "Remaining after": "След това остава"
+  "Remaining after": "След това остава",
+  "Used amount": "Използвано количество",
+  "Price": "Цена",
+  "planned": "планирано",
+  "Also subtract in Spoolman": "Изваждане и в Spoolman",
+  "Show all {0} prints": "Показване на всички {0} печата",
+  "Show less": "Показване на по-малко"
 }

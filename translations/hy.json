@@ -29,6 +29,10 @@
   "Prints done": "Ավարտված տպումներ",
   "Prints cancelled": "Չեղարկված տպումներ",
   "Print time": "Տպման ժամանակ",
+  "Print log as a to-do list": "Տպման մատյանը որպես առաջադրանքների ցանկ",
+  "Rows in the print log": "Տողեր տպման մատյանում",
+  "Show cost and price per print": "Ցույց տալ յուրաքանչյուր տպման ծախսն ու գինը",
+  "Days in which the used amount can be changed (0 = always)": "Օրեր, որոնց ընթացքում կարելի է փոխել օգտագործված քանակը (0 = միշտ)",
   "Off": "Անջատված",
   "ready": "պատրաստ",
   "busy": "զբաղված",
@@ -62,5 +66,11 @@
   "Remaining value": "Մնացած արժեք",
   "No price, no cost estimate": "Առանց գնի ծախսը չի գնահատվում",
   "Remaining": "Մնացել է",
-  "Remaining after": "Կմնա"
+  "Remaining after": "Կմնա",
+  "Used amount": "Օգտագործված քանակ",
+  "Price": "Գին",
+  "planned": "պլանավորված",
+  "Also subtract in Spoolman": "Հանել նաև Spoolman-ում",
+  "Show all {0} prints": "Ցույց տալ բոլոր {0} տպումները",
+  "Show less": "Ցույց տալ ավելի քիչ"
 }

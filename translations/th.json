@@ -29,6 +29,10 @@
   "Prints done": "งานพิมพ์ที่เสร็จ",
   "Prints cancelled": "งานพิมพ์ที่ยกเลิก",
   "Print time": "เวลาพิมพ์",
+  "Print log as a to-do list": "บันทึกการพิมพ์เป็นรายการสิ่งที่ต้องทำ",
+  "Rows in the print log": "จำนวนแถวในบันทึกการพิมพ์",
+  "Show cost and price per print": "แสดงค่าใช้จ่ายและราคาต่องานพิมพ์",
+  "Days in which the used amount can be changed (0 = always)": "จำนวนวันที่เปลี่ยนปริมาณที่ใช้ได้ (0 = ตลอดเวลา)",
   "Off": "ปิดอยู่",
   "ready": "พร้อม",
   "busy": "ไม่ว่าง",
@@ -62,5 +66,11 @@
   "Remaining value": "มูลค่าที่เหลือ",
   "No price, no cost estimate": "ไม่มีราคาจึงประเมินค่าใช้จ่ายไม่ได้",
   "Remaining": "เหลือ",
-  "Remaining after": "จะเหลือ"
+  "Remaining after": "จะเหลือ",
+  "Used amount": "ปริมาณที่ใช้",
+  "Price": "ราคา",
+  "planned": "วางแผนไว้",
+  "Also subtract in Spoolman": "หักใน Spoolman ด้วย",
+  "Show all {0} prints": "แสดงงานพิมพ์ทั้งหมด {0} งาน",
+  "Show less": "แสดงน้อยลง"
 }

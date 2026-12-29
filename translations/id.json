@@ -29,6 +29,10 @@
   "Prints done": "Cetakan selesai",
   "Prints cancelled": "Cetakan dibatalkan",
   "Print time": "Waktu cetak",
+  "Print log as a to-do list": "Log cetak sebagai daftar tugas",
+  "Rows in the print log": "Baris di log cetak",
+  "Show cost and price per print": "Tampilkan biaya dan harga per cetakan",
+  "Days in which the used amount can be changed (0 = always)": "Hari saat jumlah terpakai dapat diubah (0 = selalu)",
   "Off": "Mati",
   "ready": "siap",
   "busy": "sibuk",
@@ -62,5 +66,11 @@
   "Remaining value": "Nilai tersisa",
   "No price, no cost estimate": "Tanpa harga tidak ada perkiraan biaya",
   "Remaining": "Tersisa",
-  "Remaining after": "Akan tersisa"
+  "Remaining after": "Akan tersisa",
+  "Used amount": "Jumlah terpakai",
+  "Price": "Harga",
+  "planned": "direncanakan",
+  "Also subtract in Spoolman": "Kurangi juga di Spoolman",
+  "Show all {0} prints": "Tampilkan semua {0} cetakan",
+  "Show less": "Tampilkan lebih sedikit"
 }

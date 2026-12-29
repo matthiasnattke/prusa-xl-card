@@ -29,6 +29,10 @@
   "Prints done": "დასრულებული ბეჭდვები",
   "Prints cancelled": "გაუქმებული ბეჭდვები",
   "Print time": "ბეჭდვის დრო",
+  "Print log as a to-do list": "ბეჭდვის ჟურნალი დავალებების სიის სახით",
+  "Rows in the print log": "სტრიქონები ბეჭდვის ჟურნალში",
+  "Show cost and price per print": "თითო ბეჭდვის ხარჯისა და ფასის ჩვენება",
+  "Days in which the used amount can be changed (0 = always)": "დღეები, როცა გამოყენებული რაოდენობის შეცვლა შეიძლება (0 = ყოველთვის)",
   "Off": "გამორთული",
   "ready": "მზადაა",
   "busy": "დაკავებულია",
@@ -62,5 +66,11 @@
   "Remaining value": "დარჩენილი ღირებულება",
   "No price, no cost estimate": "ფასის გარეშე ხარჯი ვერ შეფასდება",
   "Remaining": "დარჩა",
-  "Remaining after": "დარჩება"
+  "Remaining after": "დარჩება",
+  "Used amount": "გამოყენებული რაოდენობა",
+  "Price": "ფასი",
+  "planned": "დაგეგმილი",
+  "Also subtract in Spoolman": "გამოკლება Spoolman-შიც",
+  "Show all {0} prints": "ყველა {0} ბეჭდვის ჩვენება",
+  "Show less": "ნაკლების ჩვენება"
 }

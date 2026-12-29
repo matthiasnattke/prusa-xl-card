@@ -29,6 +29,10 @@
   "Prints done": "چاپ‌های کامل‌شده",
   "Prints cancelled": "چاپ‌های لغوشده",
   "Print time": "زمان چاپ",
+  "Print log as a to-do list": "گزارش چاپ به‌صورت فهرست کارها",
+  "Rows in the print log": "ردیف‌های گزارش چاپ",
+  "Show cost and price per print": "نمایش هزینه و قیمت هر چاپ",
+  "Days in which the used amount can be changed (0 = always)": "روزهایی که مقدار مصرف‌شده قابل تغییر است (0 = همیشه)",
   "Off": "خاموش",
   "ready": "آماده",
   "busy": "مشغول",
@@ -62,5 +66,11 @@
   "Remaining value": "ارزش باقی‌مانده",
   "No price, no cost estimate": "بدون قیمت برآورد هزینه ممکن نیست",
   "Remaining": "باقی‌مانده",
-  "Remaining after": "باقی خواهد ماند"
+  "Remaining after": "باقی خواهد ماند",
+  "Used amount": "مقدار مصرف‌شده",
+  "Price": "قیمت",
+  "planned": "برنامه‌ریزی‌شده",
+  "Also subtract in Spoolman": "در Spoolman هم کم شود",
+  "Show all {0} prints": "نمایش همه {0} چاپ",
+  "Show less": "نمایش کمتر"
 }

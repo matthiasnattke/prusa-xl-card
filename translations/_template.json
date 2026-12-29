@@ -29,6 +29,10 @@
   "Prints done": "",
   "Prints cancelled": "",
   "Print time": "",
+  "Print log as a to-do list": "",
+  "Rows in the print log": "",
+  "Show cost and price per print": "",
+  "Days in which the used amount can be changed (0 = always)": "",
   "Off": "",
   "ready": "",
   "busy": "",
@@ -62,5 +66,11 @@
   "Remaining value": "",
   "No price, no cost estimate": "",
   "Remaining": "",
-  "Remaining after": ""
+  "Remaining after": "",
+  "Used amount": "",
+  "Price": "",
+  "planned": "",
+  "Also subtract in Spoolman": "",
+  "Show all {0} prints": "",
+  "Show less": ""
 }

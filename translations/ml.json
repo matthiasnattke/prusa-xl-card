@@ -29,6 +29,10 @@
   "Prints done": "പൂർത്തിയായ പ്രിന്റുകൾ",
   "Prints cancelled": "റദ്ദാക്കിയ പ്രിന്റുകൾ",
   "Print time": "പ്രിന്റ് സമയം",
+  "Print log as a to-do list": "ചെയ്യേണ്ടവയുടെ പട്ടികയായി പ്രിന്റ് ലോഗ്",
+  "Rows in the print log": "പ്രിന്റ് ലോഗിലെ വരികൾ",
+  "Show cost and price per print": "ഓരോ പ്രിന്റിന്റെയും ചെലവും വിലയും കാണിക്കുക",
+  "Days in which the used amount can be changed (0 = always)": "ഉപയോഗിച്ച അളവ് മാറ്റാവുന്ന ദിവസങ്ങൾ (0 = എപ്പോഴും)",
   "Off": "ഓഫ്",
   "ready": "തയ്യാർ",
   "busy": "തിരക്കിലാണ്",
@@ -62,5 +66,11 @@
   "Remaining value": "ബാക്കി മൂല്യം",
   "No price, no cost estimate": "വിലയില്ലാതെ ചെലവ് കണക്കാക്കാനാവില്ല",
   "Remaining": "ബാക്കി",
-  "Remaining after": "ബാക്കിയാകും"
+  "Remaining after": "ബാക്കിയാകും",
+  "Used amount": "ഉപയോഗിച്ച അളവ്",
+  "Price": "വില",
+  "planned": "ആസൂത്രിതം",
+  "Also subtract in Spoolman": "Spoolman-ലും കുറയ്ക്കുക",
+  "Show all {0} prints": "എല്ലാ {0} പ്രിന്റുകളും കാണിക്കുക",
+  "Show less": "കുറച്ച് കാണിക്കുക"
 }

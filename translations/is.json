@@ -29,6 +29,10 @@
   "Prints done": "Kláraðar prentanir",
   "Prints cancelled": "Hættar prentanir",
   "Print time": "Prenttími",
+  "Print log as a to-do list": "Prentdagbók sem verkefnalisti",
+  "Rows in the print log": "Línur í prentdagbók",
+  "Show cost and price per print": "Sýna kostnað og verð hverrar prentunar",
+  "Days in which the used amount can be changed (0 = always)": "Dagar sem hægt er að breyta notuðu magni (0 = alltaf)",
   "Off": "Slökkt",
   "ready": "tilbúinn",
   "busy": "upptekinn",
@@ -62,5 +66,11 @@
   "Remaining value": "Virði eftir",
   "No price, no cost estimate": "Án verðs er ekkert kostnaðarmat",
   "Remaining": "Eftir",
-  "Remaining after": "Verður eftir"
+  "Remaining after": "Verður eftir",
+  "Used amount": "Notað magn",
+  "Price": "Verð",
+  "planned": "áætlað",
+  "Also subtract in Spoolman": "Draga líka frá í Spoolman",
+  "Show all {0} prints": "Sýna allar {0} prentanir",
+  "Show less": "Sýna minna"
 }
