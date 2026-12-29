@@ -22,11 +22,8 @@ Texts are available in **all languages of Home Assistant** and follow the user's
 
 ### 1. Home Assistant Marketplace (recommended)
 
-This card is not in the default list, so it is added once as a custom repository.
-
-1. Click the button below and confirm adding the repository.
-   Without the button: **Settings > Marketplace** → ⋮ → *Custom repositories* → `https://github.com/matthiasnattke/prusa-xl-card`, type *Dashboard*.
-2. Open **Prusa XL Card**, click **Download** and confirm.
+1. Click the button below, or open **Settings > Marketplace** and search for **Prusa XL Card**.
+2. Click **Download** and confirm.
 3. Reload the browser (in the app: pull down to refresh).
 4. Edit a dashboard → **Add card** → search for **Prusa XL Card**. It starts with an example config.
 
@@ -34,6 +31,8 @@ This card is not in the default list, so it is added once as a custom repository
 
 > [!TIP]
 > Updates then appear under **Settings > Updates**, next to the Home Assistant updates.
+
+If the search does not find the card yet, add it once as a custom repository: ⋮ → *Custom repositories* → `https://github.com/matthiasnattke/prusa-xl-card`, type *Dashboard*.
 
 ### 2. Manual installation
 
