@@ -1,7 +1,7 @@
 /* Prusa XL Card – the Prusa XL (or another PrusaLink printer) as a drawing with tool changer, growing print, progress and job buttons.
    Optional: Spoolman spools on the tool heads (tap a head to load a spool, subtract usage, set the price) and a print log.
    English and German, follows the Home Assistant language.  MIT License – see LICENSE */
-const PXC_VERSION = '1.0.1';
+const PXC_VERSION = '1.1.0';
 const PXC_I18N = {
   en: {
     loc: 'en-GB', prefix: 'Please set prefix (the entity ID of your printer without "sensor.", e.g. prusa_xl)',
@@ -25,9 +25,37 @@ const PXC_I18N = {
   },
 };
 const PXC_LANG = (h) => { const l = ((h && ((h.locale && h.locale.language) || h.language)) || 'en').slice(0, 2); return l === 'de' ? 'de' : 'en'; };
+// Labels of the visual editor follow the language of the Home Assistant user.
+const PXC_UI = (o) => { const el = document.querySelector('home-assistant'); return o[PXC_LANG(el && el.hass)]; };
+const PXC_FORM = {
+  en: { prefix: 'Printer', prefix_: 'Entity ID of the status sensor without "sensor.", e.g. prusa_xl', title: 'Title', view: 'View', full: 'Printer', log: 'Print log only', tools: 'Tool heads', spoolman: 'Show Spoolman spools', spool_location: 'Spoolman location of the printer', storage_location: 'Storage location', storage_location_: 'Where a spool goes when it is taken off a head', low: 'Running low below', show_log: 'Show the print log', advanced: 'Advanced', thumbnails: 'Folder with thumbnails', currency: 'Currency', wait_ms: 'Pause when changing a spool', entities: 'Choose entities yourself', progress: 'Progress', file: 'File name', done: 'Print finish', start: 'Print start', speed: 'Print speed', material: 'Material', pause: 'Pause', resume: 'Resume', cancel: 'Cancel', camera: 'Preview', n_ok: 'Prints done', n_bad: 'Prints cancelled', mins: 'Print minutes' },
+  de: { prefix: 'Drucker', prefix_: 'Entitäts-ID des Statussensors ohne „sensor.“, z. B. prusa_xl', title: 'Titel', view: 'Ansicht', full: 'Drucker', log: 'Nur Druckprotokoll', tools: 'Druckköpfe', spoolman: 'Spoolman-Spulen anzeigen', spool_location: 'Spoolman-Lagerort des Druckers', storage_location: 'Lagerort für abgenommene Spulen', storage_location_: 'Dorthin kommt eine Spule, wenn sie vom Druckkopf genommen wird', low: 'Fast leer unter', show_log: 'Druckprotokoll anzeigen', advanced: 'Erweitert', thumbnails: 'Ordner mit Vorschaubildern', currency: 'Währung', wait_ms: 'Pause beim Spulenwechsel', entities: 'Entitäten selbst wählen', progress: 'Fortschritt', file: 'Dateiname', done: 'Druck fertig', start: 'Druckstart', speed: 'Druckgeschwindigkeit', material: 'Material', pause: 'Pausieren', resume: 'Fortsetzen', cancel: 'Abbrechen', camera: 'Vorschau', n_ok: 'Fertige Drucke', n_bad: 'Abgebrochene Drucke', mins: 'Druckminuten' },
+};
+const PXC_ENT = { progress: 'sensor', file: 'sensor', done: 'sensor', start: 'sensor', speed: 'sensor', material: 'sensor', pause: 'button', resume: 'button', cancel: 'button', camera: 'camera', n_ok: 'counter', n_bad: 'counter', mins: 'input_number', log: 'input_text' };
+const pxcIs = (h, id) => { const s = h && h.states && h.states[id], e = h && h.entities && h.entities[id], o = (s && s.attributes && s.attributes.options) || []; return !!s && /^sensor\.[a-z0-9_]+$/.test(id) && Array.isArray(o) && o.includes('printing') && (!e || !e.platform || e.platform === 'prusalink'); };
 class PrusaXlCard extends HTMLElement {
   setConfig(c) { if (!c || !c.prefix) throw new Error(PXC_I18N.en.prefix); this._c = c; this._sig = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); }
   static getStubConfig(h) { const s = Object.keys((h && h.states) || {}).find((i) => /^sensor\.[a-z0-9_]+$/.test(i) && h.states[i].attributes && Array.isArray(h.states[i].attributes.options) && h.states[i].attributes.options.includes('printing')); return { prefix: s ? s.slice(7) : 'prusa_xl' }; }
+  static getConfigForm() {
+    const T = PXC_UI(PXC_FORM);
+    return {
+      schema: [
+        { name: 'prefix', required: true, selector: { text: {} } },
+        { name: 'title', selector: { text: {} } },
+        { name: 'view', selector: { select: { mode: 'dropdown', options: [{ value: 'log', label: T.log }] } } },
+        { name: '', type: 'grid', schema: [{ name: 'tools', selector: { number: { mode: 'box', min: 1, max: 5 } } }, { name: 'low', selector: { number: { mode: 'box', min: 0, max: 5000, unit_of_measurement: 'g' } } }] },
+        { name: 'show_log', default: true, selector: { boolean: {} } },
+        { name: 'spoolman', default: true, selector: { boolean: {} } },
+        { name: 'spool_location', selector: { text: {} } },
+        { name: 'storage_location', selector: { text: {} } },
+        { name: 'advanced', type: 'expandable', flatten: true, title: T.advanced, schema: [{ name: 'thumbnails', selector: { text: {} } }, { name: 'currency', selector: { text: {} } }, { name: 'wait_ms', selector: { number: { mode: 'box', min: 0, max: 20000, unit_of_measurement: 'ms' } } }] },
+        { name: 'entities', type: 'expandable', title: T.entities, schema: Object.keys(PXC_ENT).map((name) => ({ name, selector: { entity: { filter: { domain: PXC_ENT[name] } } } })) },
+      ],
+      computeLabel: (s) => T[s.name], computeHelper: (s) => T[s.name + '_'],
+      // thumbnails: false (hide) can only be written in YAML
+      assertConfig: (c) => { if (c.thumbnails === false) throw new Error('thumbnails: false'); },
+    };
+  }
   _t() { return PXC_I18N[PXC_LANG(this._hass)]; }
   _n() { const n = Number(this._c.tools); return n >= 1 && n <= 5 ? Math.round(n) : 5; }
   _money(v) { try { return v.toLocaleString(this._t().loc, { style: 'currency', currency: this._c.currency || 'EUR' }); } catch (x) { return (Math.round(v * 100) / 100) + ' ' + (this._c.currency || 'EUR'); } }
@@ -199,5 +227,5 @@ ${acts ? `<div class="ac">${acts}</div>` : ''}${c.show_log === false ? '' : stat
 }
 if (!customElements.get('prusa-xl-card')) customElements.define('prusa-xl-card', PrusaXlCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'prusa-xl-card')) window.customCards.push({ type: 'prusa-xl-card', name: 'Prusa XL Card', description: 'Prusa XL as a drawing with tool changer, progress, job buttons, Spoolman spools on the tool heads and a print log', preview: true, documentationURL: 'https://github.com/matthiasnattke/prusa-xl-card' });
+if (!window.customCards.some((c) => c.type === 'prusa-xl-card')) window.customCards.push({ type: 'prusa-xl-card', name: 'Prusa XL Card', description: 'Prusa XL as a drawing with tool changer, progress, job buttons, Spoolman spools on the tool heads and a print log', preview: true, documentationURL: 'https://github.com/matthiasnattke/prusa-xl-card', getEntitySuggestion: (h, id) => (pxcIs(h, id) ? { config: { type: 'custom:prusa-xl-card', prefix: id.slice(7) } } : null) });
 console.info(`%c PRUSA-XL-CARD %c ${PXC_VERSION} `, 'color:#fff;background:#fa6831;font-weight:700', 'color:#fa6831;background:#1d1e21');

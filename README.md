@@ -44,6 +44,8 @@ This card is not in the default list, so it is added once as a custom repository
 
 ## Options
 
+All common options can be set in the **visual editor** (English and German). Only `thumbnails: false` still need the code editor. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick the status sensor of a PrusaLink printer.
+
 | Option | Default | Description |
 |---|---|---|
 | `prefix` | – | **Required.** Entity ID of the printer status sensor without `sensor.`, e.g. `prusa_xl` for `sensor.prusa_xl` |
