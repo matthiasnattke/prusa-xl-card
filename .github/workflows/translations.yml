@@ -1,0 +1,40 @@
+name: Translations
+
+on:
+  push:
+    branches: [main]
+    paths: ["translations/**", "tools/**"]
+  pull_request:
+    paths: ["translations/**", "tools/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the translations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/build_translations.py --check
+
+  build:
+    name: Build the language file
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_translations.py
+      - name: Commit the language file if it changed
+        run: |
+          git add -- *-lang.js TRANSLATING.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build the language file from translations/"
+          git push

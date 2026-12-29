@@ -1,6 +1,6 @@
 /* Prusa XL Card – the Prusa XL (or another PrusaLink printer) as a drawing with tool changer, growing print, progress and job buttons.
    Optional: Spoolman spools on the tool heads (tap a head to load a spool, subtract usage, set the price) and a print log.
-   English and German, follows the Home Assistant language.  MIT License – see LICENSE */
+   All Home Assistant languages, follows the Home Assistant language.  MIT License – see LICENSE */
 const PXC_VERSION = '1.1.0';
 const PXC_I18N = {
   en: {
@@ -24,7 +24,24 @@ const PXC_I18N = {
     speed: 'Tempo', cost: 'Kosten ≈', perKg: 'pro kg', worth: 'Restwert ≈', noPrice: 'ohne Preis keine Kostenschätzung', remNow: 'Rest jetzt: ', remAfter: 'Rest danach: ', before: 'bisher ',
   },
 };
-const PXC_LANG = (h) => { const l = ((h && ((h.locale && h.locale.language) || h.language)) || 'en').slice(0, 2); return l === 'de' ? 'de' : 'en'; };
+// English and German are built in. All other languages of Home Assistant are in prusa-xl-card-lang.js (made from translations/*.json) and are loaded when needed.
+const PXC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
+const PXC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
+const PXC_CARDS = new Set(), PXC_WAIT = {};
+const PXC_LOAD = (l) => {
+  if (PXC_WAIT[l]) return;
+  PXC_WAIT[l] = import(new URL('./prusa-xl-card-lang.js?v=' + PXC_VERSION, import.meta.url)).then((m) => {
+    const x = m.load(l); if (!x) return;
+    PXC_FORM[l] = x.PXC_FORM; PXC_I18N[l] = x.PXC_I18N;
+    PXC_CARDS.forEach((ref) => { const c = ref.deref(); if (!c) { PXC_CARDS.delete(ref); return; } const h = c._hass || c._h; if (h) { c._sig = null; c.hass = h; } });
+  }).catch((e) => console.warn('prusa-xl-card: language file not loaded, texts stay in English', e));
+};
+const PXC_LANG = (h) => {
+  const w = String((h && ((h.locale && h.locale.language) || h.language)) || 'en'), l = PXC_ALIAS[w] || (PXC_CODES.includes(w) ? w : w.split('-')[0]);
+  if (PXC_I18N[l]) return l;
+  if (PXC_CODES.includes(l)) PXC_LOAD(l);
+  return 'en';
+};
 // Labels of the visual editor follow the language of the Home Assistant user.
 const PXC_UI = (o) => { const el = document.querySelector('home-assistant'); return o[PXC_LANG(el && el.hass)]; };
 const PXC_FORM = {
@@ -43,15 +60,24 @@ const PXC_SYNC = (h) => {
 };
 // Accessibility: keyboard operation, names for screen readers, visible focus, no motion when the system asks for it.
 const PXC_A11Y = (card, o) => {
+  if (!card._i18n) { card._i18n = true; PXC_CARDS.add(new WeakRef(card)); }
   const root = card.shadowRoot; if (!root || root._a11y) return; root._a11y = true;
-  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
+  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}svg{direction:ltr}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
   const all = (q) => (q ? [...root.querySelectorAll(q)] : []), set = (e, k, v) => { if (v && !e.hasAttribute(k)) e.setAttribute(k, v); }, txt = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
   const foc = () => all('button,a[href],input,select,[tabindex="0"]');
   // Name of a field or group: the label in front of it; for a switch the chosen side.
   const before = (e) => { for (let n = e; n && n !== root; n = n.parentNode) for (let p = n.previousElementSibling; p; p = p.previousElementSibling) if (p.matches(o.label)) return txt(p.querySelector('.on') || p); return ''; };
   const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   let last = null;
+  // Right-to-left languages: a number and its unit stay together and in their order.
+  const ltr = () => {
+    if (getComputedStyle(card).direction !== 'rtl') return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) l.push(w.currentNode);
+    const unit = '(?:°[CF]?|%|mph|km\\/h|m\\/s|kn|Bft|mm|cm|in|hPa|mbar|inHg|mmHg|kPa|psi|kg|g|AM|PM|min|h|s)(?:\\/h)?(?![A-Za-z])(?:\\s?\\/\\s?3\\s?h)?', num = '\\d(?:[\\d.,:/–]*\\d)?'; const re = new RegExp(`(?<![\\w.,])(?:[-+−]?${num}\\s?${unit}|[-+−]${num})|°[CF]`, 'g');
+    l.forEach((n) => { if (/[\d°]/.test(n.data) && !n.data.includes('\u2066') && !n.parentNode.closest('style,svg,option')) n.data = n.data.replace(re, '\u2066$&\u2069'); });
+  };
   const run = () => {
+    ltr();
     all(o.keys).forEach((e) => { if (!e.matches('button,a')) { set(e, 'tabindex', '0'); set(e, 'role', 'button'); } });
     all(o.toggles).forEach((e) => set(e, 'aria-pressed', String(e.classList.contains('on'))));
     all(o.hide).forEach((e) => set(e, 'aria-hidden', 'true'));
@@ -66,7 +92,7 @@ const PXC_A11Y = (card, o) => {
   root.addEventListener('focusin', (e) => { last = { el: e.target, i: foc().indexOf(e.target) }; });
   root.addEventListener('focusout', (e) => { const el = e.target; setTimeout(() => { if (last && last.el === el && el.isConnected) last = null; }); });
   root.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && o.keys && t.matches(o.keys) && !t.matches('button,a')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })); } });
-  new MutationObserver(run).observe(root, { childList: true }); run();
+  new MutationObserver(run).observe(root, { childList: true });  new MutationObserver(ltr).observe(root, { childList: true, subtree: true }); run();
 };
 class PrusaXlCard extends HTMLElement {
   setConfig(c) { if (!c || !c.prefix) throw new Error(PXC_I18N.en.prefix); this._c = c; this._sig = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); PXC_A11Y(this, { keys: '.sp[data-t]', toggles: '.pm, .pki', label: '.pws, .pwl, .pkh', groups: '.pws, .pkl', alert: '.pke' }); }
@@ -157,7 +183,7 @@ class PrusaXlCard extends HTMLElement {
 
   set hass(h) { PXC_SYNC(h);
     this._hass = h;
-    const ids = this._ids(), sig = Object.values(ids).map((i) => (h.states[i] ? h.states[i].state : '-')).join('|') + '#' + (h.states[ids.camera] ? h.states[ids.camera].attributes.entity_picture : '') + '#' + this._spools().map((x) => (x ? x.rem + x.col + x.name : '')).join('|') + '#' + this._all().map((x) => x.id + x.rem + x.loc + x.tool).join('|');
+    const ids = this._ids(), sig = PXC_LANG(h) + Object.values(ids).map((i) => (h.states[i] ? h.states[i].state : '-')).join('|') + '#' + (h.states[ids.camera] ? h.states[ids.camera].attributes.entity_picture : '') + '#' + this._spools().map((x) => (x ? x.rem + x.col + x.name : '')).join('|') + '#' + this._all().map((x) => x.id + x.rem + x.loc + x.tool).join('|');
     const ae = this.shadowRoot && this.shadowRoot.activeElement;
     if (sig !== this._sig && !(ae && ae.classList && ae.classList.contains('pin'))) { this._sig = sig; this._render(ids); }
   }
@@ -231,7 +257,7 @@ button{font:inherit;border:none;cursor:pointer;border-radius:99px;padding:7px 14
 .pk{margin-top:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:10px;background:rgba(127,127,127,.08)}
 .pkh{font-size:13px;font-weight:600;margin-bottom:6px}.pkm{font-size:13px;padding:8px 2px}.pke{font-size:13px;color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121));margin-bottom:6px}
 .pkl{display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
-.pki{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border-radius:10px;padding:8px 10px;min-height:40px}.pki.on{outline:2px solid #fa6831}
+.pki{display:flex;align-items:center;gap:8px;width:100%;text-align:start;border-radius:10px;padding:8px 10px;min-height:40px}.pki.on{outline:2px solid #fa6831}
 .pki small{color:var(--secondary-text-color,#666);font-size:11px}.pki i{font-style:normal;font-size:12px;color:var(--secondary-text-color,#666);white-space:nowrap}
 .pw{margin-bottom:10px}.pws{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pm.on{background:#fa6831;background:color-mix(in srgb,#fa6831 70%,#000);color:#fff;font-weight:700}.pwr{display:flex;align-items:center;gap:8px}.pin{font:inherit;width:110px;min-height:36px;box-sizing:border-box;border-radius:8px;border:1px solid rgba(127,127,127,.4);padding:6px 10px;background:var(--card-background-color,#fff);color:var(--primary-text-color,#222)}.pwl{font-size:12.5px;min-width:96px}.pwr+.pwi+.pwr{margin-top:6px}.pwi{font-size:12px;color:var(--secondary-text-color,#666);margin-top:4px;min-height:15px}
 .pka{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.fx{flex:1}
@@ -264,3 +290,4 @@ if (!customElements.get('prusa-xl-card')) customElements.define('prusa-xl-card',
 window.customCards = window.customCards || [];
 if (!window.customCards.some((c) => c.type === 'prusa-xl-card')) window.customCards.push({ type: 'prusa-xl-card', name: 'Prusa XL Card', description: 'Prusa XL as a drawing with tool changer, progress, job buttons, Spoolman spools on the tool heads and a print log', preview: true, documentationURL: 'https://github.com/matthiasnattke/prusa-xl-card', getEntitySuggestion: (h, id) => (pxcIs(h, id) ? { config: { type: 'custom:prusa-xl-card', prefix: id.slice(7) } } : null) });
 console.info(`%c PRUSA-XL-CARD %c ${PXC_VERSION} `, 'color:#fff;background:#fa6831;font-weight:700', 'color:#fa6831;background:#1d1e21');
+{ const el = document.querySelector('home-assistant'); if (el && el.hass) PXC_LANG(el.hass); }

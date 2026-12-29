@@ -16,7 +16,7 @@ Your Prusa XL as a live drawing in Home Assistant: the tool changer with up to f
 - **Print log (optional):** number of finished and cancelled prints, total and average print time, and the last five jobs with a thumbnail.
 - **Finish sounds:** three short sounds in [`sounds/`](sounds) that you can play on a speaker when a print is done.
 
-UI texts are available in **English and German** and follow the user's language. The card works for other PrusaLink printers too; set `tools: 1` for a single-head printer.
+Texts are available in **all languages of Home Assistant** and follow the user's language. The card works for other PrusaLink printers too; set `tools: 1` for a single-head printer.
 
 ## Installation
 
@@ -37,14 +37,14 @@ This card is not in the default list, so it is added once as a custom repository
 
 ### 2. Manual installation
 
-1. Download [`prusa-xl-card.js`](https://github.com/matthiasnattke/prusa-xl-card/raw/main/prusa-xl-card.js).
-2. Copy it to `<config>/www/`.
+1. Download [`prusa-xl-card.js`](https://github.com/matthiasnattke/prusa-xl-card/raw/main/prusa-xl-card.js) and, for languages other than English and German, [`prusa-xl-card-lang.js`](https://github.com/matthiasnattke/prusa-xl-card/raw/main/prusa-xl-card-lang.js).
+2. Copy both to the same folder, `<config>/www/`. Only the first one is added as a resource.
 3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/prusa-xl-card.js` as *JavaScript module*.
 4. Reload the browser.
 
 ## Options
 
-All common options can be set in the **visual editor** (English and German). Only `thumbnails: false` still need the code editor. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick the status sensor of a PrusaLink printer.
+All common options can be set in the **visual editor**. Only `thumbnails: false` still need the code editor. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick the status sensor of a PrusaLink printer.
 
 | Option | Default | Description |
 |---|---|---|
@@ -181,7 +181,7 @@ Die Karte zeigt deinen Prusa XL als Zeichnung: Werkzeugwechsler mit bis zu fünf
 - Animations stop when the system asks for reduced motion.
 - Text contrast is checked in the light and dark default theme (WCAG AA).
 - Numbers and times follow your Home Assistant profile; set `currency` for prices.
-- Texts are available in English and German; other languages fall back to English. Translations are welcome as a pull request.
+- Texts are available in all 65 languages and variants Home Assistant offers. English and German are maintained by the author; the others were translated by an AI (Claude) and still need a native speaker's eye. **Something sounds odd? [Improving a translation](TRANSLATING.md) takes two minutes and no programming.**
 
 ## ☕ Support this project
 

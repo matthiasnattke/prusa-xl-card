@@ -1,0 +1,238 @@
+{
+  "af": {
+    "name": "Afrikaans",
+    "checked_by": ""
+  },
+  "ar": {
+    "name": "العربية",
+    "checked_by": ""
+  },
+  "bg": {
+    "name": "Български",
+    "checked_by": ""
+  },
+  "bn": {
+    "name": "বাংলা",
+    "checked_by": ""
+  },
+  "bs": {
+    "name": "Bosanski",
+    "checked_by": ""
+  },
+  "ca": {
+    "name": "Català",
+    "checked_by": ""
+  },
+  "cs": {
+    "name": "Čeština",
+    "checked_by": ""
+  },
+  "cy": {
+    "name": "Cymraeg",
+    "checked_by": ""
+  },
+  "da": {
+    "name": "Dansk",
+    "checked_by": ""
+  },
+  "el": {
+    "name": "Ελληνικά",
+    "checked_by": ""
+  },
+  "eo": {
+    "name": "Esperanto",
+    "checked_by": ""
+  },
+  "es": {
+    "name": "Español",
+    "checked_by": ""
+  },
+  "et": {
+    "name": "Eesti",
+    "checked_by": ""
+  },
+  "eu": {
+    "name": "Euskara",
+    "checked_by": ""
+  },
+  "fa": {
+    "name": "فارسی",
+    "checked_by": ""
+  },
+  "fi": {
+    "name": "Suomi",
+    "checked_by": ""
+  },
+  "fr": {
+    "name": "Français",
+    "checked_by": ""
+  },
+  "fy": {
+    "name": "Frysk",
+    "checked_by": ""
+  },
+  "ga": {
+    "name": "Gaeilge",
+    "checked_by": ""
+  },
+  "gl": {
+    "name": "Galego",
+    "checked_by": ""
+  },
+  "he": {
+    "name": "עברית",
+    "checked_by": ""
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "checked_by": ""
+  },
+  "hr": {
+    "name": "Hrvatski",
+    "checked_by": ""
+  },
+  "hu": {
+    "name": "Magyar",
+    "checked_by": ""
+  },
+  "hy": {
+    "name": "Հայերեն",
+    "checked_by": ""
+  },
+  "id": {
+    "name": "Indonesia",
+    "checked_by": ""
+  },
+  "is": {
+    "name": "Íslenska",
+    "checked_by": ""
+  },
+  "it": {
+    "name": "Italiano",
+    "checked_by": ""
+  },
+  "ja": {
+    "name": "日本語",
+    "checked_by": ""
+  },
+  "ka": {
+    "name": "ქართული",
+    "checked_by": ""
+  },
+  "ko": {
+    "name": "한국어",
+    "checked_by": ""
+  },
+  "lb": {
+    "name": "Lëtzebuergesch",
+    "checked_by": ""
+  },
+  "lt": {
+    "name": "Lietuvių",
+    "checked_by": ""
+  },
+  "lv": {
+    "name": "Latviešu",
+    "checked_by": ""
+  },
+  "mk": {
+    "name": "Македонски",
+    "checked_by": ""
+  },
+  "ml": {
+    "name": "മലയാളം",
+    "checked_by": ""
+  },
+  "ms": {
+    "name": "Bahasa Melayu",
+    "checked_by": ""
+  },
+  "nb": {
+    "name": "Norsk bokmål",
+    "checked_by": ""
+  },
+  "nl": {
+    "name": "Nederlands",
+    "checked_by": ""
+  },
+  "pl": {
+    "name": "Polski",
+    "checked_by": ""
+  },
+  "pt": {
+    "name": "Português",
+    "checked_by": ""
+  },
+  "pt-BR": {
+    "name": "Português (BR)",
+    "checked_by": ""
+  },
+  "ro": {
+    "name": "Română",
+    "checked_by": ""
+  },
+  "ru": {
+    "name": "Русский",
+    "checked_by": ""
+  },
+  "sk": {
+    "name": "Slovenčina",
+    "checked_by": ""
+  },
+  "sl": {
+    "name": "Slovenščina",
+    "checked_by": ""
+  },
+  "sq": {
+    "name": "Shqip",
+    "checked_by": ""
+  },
+  "sr": {
+    "name": "Српски",
+    "checked_by": ""
+  },
+  "sr-Latn": {
+    "name": "Srpski",
+    "checked_by": ""
+  },
+  "sv": {
+    "name": "Svenska",
+    "checked_by": ""
+  },
+  "ta": {
+    "name": "தமிழ்",
+    "checked_by": ""
+  },
+  "te": {
+    "name": "తెలుగు",
+    "checked_by": ""
+  },
+  "th": {
+    "name": "ไทย",
+    "checked_by": ""
+  },
+  "tr": {
+    "name": "Türkçe",
+    "checked_by": ""
+  },
+  "uk": {
+    "name": "Українська",
+    "checked_by": ""
+  },
+  "ur": {
+    "name": "اردو",
+    "checked_by": ""
+  },
+  "vi": {
+    "name": "Tiếng Việt",
+    "checked_by": ""
+  },
+  "zh-Hans": {
+    "name": "简体中文",
+    "checked_by": ""
+  },
+  "zh-Hant": {
+    "name": "繁體中文",
+    "checked_by": ""
+  }
+}

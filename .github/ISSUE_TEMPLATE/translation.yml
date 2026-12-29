@@ -1,0 +1,40 @@
+name: Improve a translation
+description: A text sounds wrong in your language? Tell us here, no coding needed.
+title: "Translation: "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping! You can write in English or German. If you prefer to edit the text yourself, see [TRANSLATING.md](../blob/main/TRANSLATING.md).
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: e.g. Português (Portugal)
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Text as it is shown now
+      description: Several texts at once are fine, one per line.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: Better text
+    validations:
+      required: true
+  - type: dropdown
+    id: native
+    attributes:
+      label: Is this your native language?
+      options: ["Yes", "No"]
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Name for the thank-you list (optional)
+      description: Your GitHub name or any name you like. It is shown publicly in the list of languages. Leave it empty to stay anonymous.
