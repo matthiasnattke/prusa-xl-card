@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/matthiasnattke/prusa-xl-card/main/images/icon.png" alt="" width="96" height="96">
+</p>
+
 # Prusa XL Card
 
 <p align="center">
