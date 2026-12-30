@@ -1,7 +1,7 @@
 /* Prusa XL Card – the Prusa XL (or another PrusaLink printer) as a drawing with tool changer, growing print, progress and job buttons.
    Optional: Spoolman spools on the tool heads (tap a head to load a spool, subtract usage, set the price) and a print log.
    All Home Assistant languages, follows the Home Assistant language.  MIT License – see LICENSE */
-const PXC_VERSION = '1.2.1';
+const PXC_VERSION = '1.2.2';
 const PXC_I18N = {
   en: {
     loc: 'en-GB', prefix: 'Please set prefix (the entity ID of your printer without "sensor.", e.g. prusa_xl)',
@@ -217,7 +217,7 @@ class PrusaXlCard extends HTMLElement {
   _gedHtml(e, esc) {
     const G = this._ged, T = this._t(), rows = this._gedRows(e).rows;
     if (G.busy) return `<div class="ge"><div class="pkm">${esc(G.msg)}</div></div>`;
-    return `<div class="ge">${G.err ? `<div class="pke">${esc(G.err)}</div>` : ''}${rows.length ? rows.map((r) => `<div class="gr"><span class="dot" style="background:${r.col}"></span><span class="sn">${r.t ? '<b>' + r.t + '</b> ' : ''}${esc(r.name)}</span><input class="pin gi" data-sid="${esc(r.sid)}" aria-label="${esc(r.name)} (g)" type="text" inputmode="decimal" autocomplete="off" value="${esc(G.vals[r.sid] != null ? G.vals[r.sid] : '')}" placeholder="0"><span>g</span></div>`).join('') : '<div class="pkm">${esc(T.empty_head)}</div>'}<label class="gk"><input type="checkbox" class="gc"${G.deduct ? ' checked' : ''}> ${esc(T.also)}</label><div class="pka"><span class="fx"></span><button data-gx="1">${esc(T.close)}</button><button class="bt pr" data-gs="${esc(e.uid)}">${esc(T.save)}</button></div></div>`;
+    return `<div class="ge">${G.err ? `<div class="pke">${esc(G.err)}</div>` : ''}${rows.length ? rows.map((r) => `<div class="gr"><span class="dot" style="background:${r.col}"></span><span class="sn">${r.t ? '<b>' + r.t + '</b> ' : ''}${esc(r.name)}</span><input class="pin gi" data-sid="${esc(r.sid)}" aria-label="${esc(r.name)} (g)" type="text" inputmode="decimal" autocomplete="off" value="${esc(G.vals[r.sid] != null ? G.vals[r.sid] : '')}" placeholder="0"><span>g</span></div>`).join('') : `<div class="pkm">${esc(T.empty_head)}</div>`}<label class="gk"><input type="checkbox" class="gc"${G.deduct ? ' checked' : ''}> ${esc(T.also)}</label><div class="pka"><span class="fx"></span><button data-gx="1">${esc(T.close)}</button><button class="bt pr" data-gs="${esc(e.uid)}">${esc(T.save)}</button></div></div>`;
   }
 
   async _saveUse(ids, e) {
